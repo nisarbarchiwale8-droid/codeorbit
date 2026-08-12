@@ -1,0 +1,89 @@
+{
+  "name": "codeorbit-vscode",
+  "displayName": "CodeOrbit",
+  "description": "Join a live CodeOrbit collaborative room from inside VS Code.",
+  "version": "0.1.1",
+  "publisher": "nisarbarchiwale",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "CodeOrbit",
+      "properties": {
+        "codeorbit.serverUrl": {
+          "type": "string",
+          "default": "https://3-219-149-164.sslip.io",
+          "description": "Base URL of the CodeOrbit server (REST + Socket.IO). Change this only if you're running your own self-hosted CodeOrbit server instead of the default deployed one."
+        }
+      }
+    },
+    "commands": [
+      { "command": "codeorbit.login", "title": "CodeOrbit: Sign In" },
+      { "command": "codeorbit.logout", "title": "CodeOrbit: Sign Out" },
+      { "command": "codeorbit.joinRoom", "title": "CodeOrbit: Join Room…" },
+      { "command": "codeorbit.leaveRoom", "title": "CodeOrbit: Leave Room" },
+      { "command": "codeorbit.copyRoomCode", "title": "CodeOrbit: Copy Room Code" },
+      { "command": "codeorbit.newFile", "title": "New File", "icon": "$(new-file)" },
+      { "command": "codeorbit.newFolder", "title": "New Folder", "icon": "$(new-folder)" },
+      { "command": "codeorbit.renameFile", "title": "Rename", "icon": "$(edit)" },
+      { "command": "codeorbit.deleteFile", "title": "Delete", "icon": "$(trash)" },
+      { "command": "codeorbit.deleteFolder", "title": "Delete Folder", "icon": "$(trash)" },
+      { "command": "codeorbit.refreshFiles", "title": "Refresh", "icon": "$(refresh)" },
+      { "command": "codeorbit.openTerminal", "title": "CodeOrbit: Open Terminal (Admin)" },
+      { "command": "codeorbit.stopTerminal", "title": "CodeOrbit: Stop Terminal (Admin)" }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "codeorbit", "title": "CodeOrbit", "icon": "media/icon.svg" }
+      ]
+    },
+    "views": {
+      "codeorbit": [
+        { "id": "codeorbit.files", "name": "Room Files" },
+        { "id": "codeorbit.participants", "name": "Participants" },
+        { "id": "codeorbit.voice", "name": "Voice Channel", "type": "webview", "when": "codeorbit.connected" }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "codeorbit.files",
+        "contents": "Not connected to a CodeOrbit room.\n[Sign In](command:codeorbit.login)\n[Join Room](command:codeorbit.joinRoom)",
+        "when": "!codeorbit.connected"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "codeorbit.newFile", "when": "view == codeorbit.files", "group": "navigation" },
+        { "command": "codeorbit.newFolder", "when": "view == codeorbit.files", "group": "navigation" },
+        { "command": "codeorbit.refreshFiles", "when": "view == codeorbit.files", "group": "navigation" }
+      ],
+      "view/item/context": [
+        { "command": "codeorbit.renameFile", "when": "view == codeorbit.files && viewItem == file" },
+        { "command": "codeorbit.deleteFile", "when": "view == codeorbit.files && viewItem == file" },
+        { "command": "codeorbit.deleteFolder", "when": "view == codeorbit.files && viewItem == directory" }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit -p .",
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production && npx vsce package",
+    "pretest": "tsc -p .",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "yjs": "13.6.18",
+    "socket.io-client": "4.7.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0"
+  }
+}

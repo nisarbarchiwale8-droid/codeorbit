@@ -1,0 +1,30 @@
+{
+  "name": "codeorbit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Admin-Governed Real-Time Collaborative Code Editor with Voice Channels and AI Copilot Assistance",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/<your-username>/codeorbit.git"
+  },
+  "workspaces": [
+    "server",
+    "client",
+    "admin-app",
+    "desktop"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "dev:admin": "concurrently -n server,admin -c blue,yellow \"npm run dev --workspace server\" \"npm run dev --workspace admin-app\"",
+    "dev:desktop": "concurrently -n server,client,desktop -c blue,magenta,green \"npm run dev --workspace server\" \"npm run dev --workspace client\" \"npm run dev --workspace desktop\"",
+    "start:desktop": "npm start --workspace desktop",
+    "build:desktop": "npm run build --workspace client && npm run build --workspace desktop",
+    "test": "npm test --workspace server",
+    "build": "npm run build --workspace client",
+    "start": "npm start --workspace server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

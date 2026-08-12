@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.env
+server/data/
+*.log
+.DS_Store
+desktop/release/
+
+# Deploy secrets/artifacts — never commit an SSH private key, a Mongo
+# connection string, or a locally-cached JWT secret.
+deploy/*.pem
+deploy/.staging/
+deploy/codeorbit-release.tar.gz
+deploy/.jwt-secret
+deploy/.mongodb-uri
+deploy/.mongodb-uri.disabled
+deploy/.hostname
+deploy/.bedrock-config
+deploy/.bedrock-bearer-token
+deploy/.vm-ip
+deploy/.eip-alloc-id
+deploy/.instance-id
+
+# Old local backup archives — not part of the published source.
+_to_delete/

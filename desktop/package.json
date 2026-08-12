@@ -1,0 +1,25 @@
+{
+  "name": "codeorbit-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CodeOrbit desktop app — native window, tray, and notifications around the web client",
+  "main": "main.js",
+  "scripts": {
+    "dev": "CODEORBIT_URL=http://localhost:5173 CODEORBIT_DEV=1 electron .",
+    "start": "CODEORBIT_URL=http://localhost:4000 electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.codeorbit.desktop",
+    "productName": "CodeOrbit",
+    "files": ["main.js", "preload.js", "assets/**/*"],
+    "directories": { "output": "release" },
+    "mac": { "icon": "assets/icon.png", "category": "public.app-category.developer-tools" },
+    "win": { "icon": "assets/icon.png" },
+    "linux": { "icon": "assets/icon.png", "target": ["AppImage"] }
+  }
+}

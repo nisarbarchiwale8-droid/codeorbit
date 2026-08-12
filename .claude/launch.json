@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "codeorbit-server",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--workspace", "server"],
+      "port": 4000
+    },
+    {
+      "name": "codeorbit-client",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--workspace", "client"],
+      "port": 5173
+    },
+    {
+      "name": "codeorbit-admin-app",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--workspace", "admin-app"],
+      "port": 5174
+    }
+  ]
+}
