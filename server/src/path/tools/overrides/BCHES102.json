@@ -1,0 +1,77 @@
+{
+  "_note": "Hand-transcribed from the page images of the official PDF (BCHES102.pdf, pages 1-4), because that PDF's text layer has no spaces between words. Transcribed by an AI reading the page images; a human should proof-read it against the PDF before students rely on it.",
+  "objectives": [
+    "To enable students to acquire knowledge on principles of chemistry for engineering applications.",
+    "To develop an intuitive understanding of chemistry by emphasizing the related branches of engineering.",
+    "To provide students with a solid foundation in analytical reasoning required to solve societal problems."
+  ],
+  "modules": [
+    {
+      "n": 1, "title": "Sensors and Energy Systems", "hours": 8, "rbt": null, "pedagogy": null,
+      "text": "Sensors: Introduction, working, principle and applications of Conductometric sensors, Electrochemical sensors, Thermometric sensors (Flame photometry) and Optical sensors (colorimetry). Sensors for the measurement of dissolved oxygen (DO). Electrochemical sensors for the pharmaceuticals. Electrochemical gas sensors for SOx and NOx. Disposable sensors in the detection of biomolecules and pesticides.\nEnergy Systems: Introduction to batteries, construction, working and applications of Lithium ion and Sodium ion batteries. Quantum Dot Sensitized Solar Cells (QDSSC's) - Principle, Properties and Applications.\nSelf-learning: Types of electrochemical sensor, Gas sensor - O2 sensor, Biosensor - Glucose sensors."
+    },
+    {
+      "n": 2, "title": "Materials for Memory and Display Systems", "hours": 8, "rbt": null, "pedagogy": null,
+      "text": "Memory Devices: Introduction, Basic concepts of electronic memory, History of organic/polymer electronic memory devices, Classification of electronic memory devices, types of organic memory devices (organic molecules, polymeric materials, organic-inorganic hybrid materials).\nDisplay Systems: Photoactive and electroactive materials, Nanomaterials and organic materials used in optoelectronic devices. Liquid crystals (LC's) - Introduction, classification, properties and application in Liquid Crystal Displays (LCD's). Properties and application of Organic Light Emitting Diodes (OLED's) and Quantum Light Emitting Diodes (QLED's), Light emitting electrochemical cells.\nSelf-learning: Properties and functions of Silicon (Si), Germanium (Ge), Copper (Cu), Aluminium (Al), and Brominated flame retardants in computers."
+    },
+    {
+      "n": 3, "title": "Corrosion and Electrode System", "hours": 8, "rbt": null, "pedagogy": null,
+      "text": "Corrosion Chemistry: Introduction, electrochemical theory of corrosion, types of corrosion - differential metal and differential aeration. Corrosion control - galvanization, anodization and sacrificial anode method. Corrosion Penetration Rate (CPR) - Introduction and numerical problem.\nElectrode System: Introduction, types of electrodes. Ion selective electrode - definition, construction, working and applications of glass electrode. Determination of pH using glass electrode. Reference electrode - Introduction, calomel electrode - construction, working and applications of calomel electrode. Concentration cell - Definition, construction and Numerical problems.\nAnalytical Techniques: Introduction, principle and instrumentation of Conductometry; its application in the estimation of weak acid. Potentiometry; its application in the estimation of iron.\nSelf-learning: IR and UV-Visible spectroscopy."
+    },
+    {
+      "n": 4, "title": "Polymers and Green Fuels", "hours": 8, "rbt": null, "pedagogy": null,
+      "text": "Polymers: Introduction, Molecular weight - Number average, weight average and numerical problems. Preparation, properties, and commercial applications of kevlar. Conducting polymers - synthesis and conducting mechanism of polyacetylene and commercial applications.\nGreen Fuels: Introduction, construction and working of solar photovoltaic cell, advantages, and disadvantages. Generation of energy (green hydrogen) by electrolysis of water and its advantages.\nSelf-learning: Regenerative fuel cells."
+    },
+    {
+      "n": 5, "title": "E-Waste Management", "hours": 8, "rbt": null, "pedagogy": null,
+      "text": "E-Waste: Introduction, sources of e-waste, Composition, Characteristics, and Need of e-waste management. Toxic materials used in manufacturing electronic and electrical products, health hazards due to exposure to e-waste. Recycling and Recovery: Different approaches of recycling (separation, thermal treatments, hydrometallurgical extraction, pyrometallurgical methods, direct recycling). Extraction of gold from E-waste. Role of stakeholders in environmental management of e-waste (producers, consumers, recyclers, and statutory bodies).\nSelf-learning: Impact of heavy metals on environment and human health."
+    }
+  ],
+  "outcomes": [
+    "Identify the terms processes involved in scientific and engineering applications",
+    "Explain the phenomena of chemistry to describe the methods of engineering processes",
+    "Solve the problems in chemistry that are pertinent in engineering applications",
+    "Apply the basic concepts of chemistry to explain the chemical properties and processes",
+    "Analyze properties and multidisciplinary processes associated with chemical substances in multidisciplinary situations"
+  ],
+  "labPrograms": [
+    "A1. Chemical structure drawing using software: ChemDraw or ACD/ChemSketch",
+    "A2. Determination of strength of an acid in Pb-acid battery",
+    "A3. Synthesis of Iron-oxide Nanoparticles",
+    "A4. Electrolysis of water",
+    "B1. Conductometric estimation of acid mixture",
+    "B2. Potentiometric estimation of FAS using K2Cr2O7",
+    "B3. Determination of pKa of vinegar using pH sensor (Glass electrode)",
+    "B4. Determination of rate of corrosion of mild steel by weight loss method",
+    "B5. Estimation of total hardness of water by EDTA method",
+    "C1. Estimation of Copper present in electroplating effluent by optical sensor (colorimetry)",
+    "C2. Determination of Viscosity coefficient of lubricant (Ostwald's viscometer)",
+    "C3. Estimation of iron in TMT bar by diphenyl amine/external indicator method",
+    "C4. Estimation of Sodium present in soil/effluent sample using flame photometry",
+    "C5. Determination of Chemical Oxygen Demand (COD) of industrial waste water sample",
+    "D1. Evaluation of acid content in beverages by using pH sensors and simulation",
+    "D2. Construction of photovoltaic cell",
+    "D3. Design an experiment to identify the presence of proteins in given sample",
+    "D4. Searching suitable PDB file and target for molecular docking"
+  ],
+  "labGroups": {
+    "A": "Demonstration (any two) offline/virtual",
+    "B": "Exercise (compulsorily any 4 to be conducted)",
+    "C": "Structured Enquiry (compulsorily any 4 to be conducted)",
+    "D": "Open Ended Experiments (any two)"
+  },
+  "textbooks": [
+    "Wiley Engineering Chemistry, Wiley India Pvt. Ltd. New Delhi, 2013 - 2nd Edition.",
+    "Engineering Chemistry, Satyaprakash & Manisha Agrawal, Khanna Book Publishing, Delhi",
+    "A Text Book of Engg. Chemistry, Shashi Chawla, Dhanpat Rai & Co. (P) Ltd.",
+    "Essentials of Physical Chemistry, Bahl & Tuli, S. Chand Publishing",
+    "Applied Chemistry, Sunita Rattan, Kataria",
+    "Engineering Chemistry, Baskar, Wiley",
+    "Engineering Chemistry - I, D. Grour Krishana, Vikas Publishing",
+    "A Text Book of Engineering Chemistry, SS Dara & Dr. SS Umare, S Chand & Company Ltd., 12th Edition, 2011.",
+    "A Text Book of Engineering Chemistry, R.V. Gadag and Nityananda Shetty, I.K. International Publishing house, 2nd Edition, 2016.",
+    "Text Book of Polymer Science, F.W. Billmeyer, John Wiley & Sons, 4th Edition, 1999.",
+    "Nanotechnology A Chemical Approach to Nanomaterials, G.A. Ozin & A.C. Arsenault, RSC Publishing, 2005.",
+    "Corrosion Engineering, M.G. Fontana, N.D. Greene, McGraw Hill Publications, New York, 3rd Edition, 1996."
+  ]
+}

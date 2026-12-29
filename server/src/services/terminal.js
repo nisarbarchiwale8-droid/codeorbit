@@ -32,7 +32,7 @@ try {
 }
 
 export function terminalConfigured() {
-  return ptySpawn !== null;
+  return ptySpawn !== null && config.hostExec;
 }
 
 const sessions = new Map(); // roomId -> { pty, cols, rows, startedAt, lastAccessedAt }
@@ -54,7 +54,9 @@ function resolveDir(roomId, files) {
 
 export function startTerminal(roomId, files, { cols, rows }, onData, onExit) {
   if (!terminalConfigured()) {
-    throw new TerminalError('not_configured', 'The integrated terminal is not available on this server.');
+    throw new TerminalError('not_configured', config.hostExec
+      ? 'The integrated terminal is not available on this server.'
+      : 'The integrated terminal is turned off on this server (ENABLE_HOST_EXEC).');
   }
   if (sessions.has(roomId)) {
     throw new TerminalError('already_running', 'A terminal session is already running for this room — stop it first.');

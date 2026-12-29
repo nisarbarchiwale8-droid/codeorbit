@@ -91,6 +91,7 @@ export function useRoomConnection(roomId, accessToken) {
     socket.on('room:languageChanged', ({ language }) => setRoom((r) => (r ? { ...r, language } : r)));
     socket.on('room:aiPolicyChanged', (aiPolicy) => setRoom((r) => (r ? { ...r, aiPolicy } : r)));
     socket.on('room:testCasesChanged', ({ testCases }) => setRoom((r) => (r ? { ...r, testCases } : r)));
+    socket.on('room:learningModeChanged', (learningMode) => setRoom((r) => (r ? { ...r, learningMode } : r)));
     socket.on('room:spotlightChanged', ({ userId }) => setSpotlightUserId(userId));
     socket.on('room:breakoutChanged', ({ active, groups }) => setRoom((r) => (r ? { ...r, breakout: { active, groups } } : r)));
     socket.on('room:closed', () => setFatalError('room_closed'));

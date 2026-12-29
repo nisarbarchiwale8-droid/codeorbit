@@ -10,6 +10,12 @@ import { createStore } from './store/index.js';
 import { authRouter } from './routes/auth.js';
 import { roomsRouter } from './routes/rooms.js';
 import { adminRouter } from './routes/admin.js';
+import { pathRouter } from './routes/path.js';
+import { careerRouter } from './routes/career.js';
+import { learnRouter } from './routes/learn.js';
+import { togetherRouter } from './routes/together.js';
+import { classesRouter } from './routes/classes.js';
+import { placementRouter, publicPortfolioRouter } from './routes/placement.js';
 import { createGateway } from './realtime/gateway.js';
 import { aiConfigured } from './services/ai.js';
 import { getHostedApp, bumpLastAccessed } from './services/appHost.js';
@@ -27,6 +33,13 @@ async function main() {
 
   app.use('/api/auth', authRouter(store));
   app.use('/api/rooms', roomsRouter(store));
+  app.use('/api/path', pathRouter(store));
+  app.use('/api/career', careerRouter(store));
+  app.use('/api/learn', learnRouter(store));
+  app.use('/api/together', togetherRouter(store));
+  app.use('/api/classes', classesRouter(store));
+  app.use('/api/placement', placementRouter(store));
+  app.use('/api/public', publicPortfolioRouter(store));
   // Mounted below, once `io` exists — the super-admin surface needs it (force-
   // closing a room, disconnecting an already-connected suspended user), unlike
   // /api/auth and /api/rooms which only ever touch the store.
@@ -37,10 +50,37 @@ async function main() {
   // deliberately just the room id's own unguessability (opaque, not the
   // human-shareable short room code) — see appHost.js's security notes; this
   // is a documented trade-off, not presented as hardened.
-  app.use('/apps/:roomId', createProxyMiddleware({
+  //
+  // pathFilter is REQUIRED here, not cosmetic. With ws:true, http-proxy-
+  // middleware subscribes its own raw `httpServer.on('upgrade', ...)`
+  // listener on first request — and Node invokes every listener registered
+  // for 'upgrade', not just the first match, so this proxy's handler always
+  // runs alongside Socket.IO's own (registered below via createGateway).
+  // Express's `app.use('/apps/:roomId', ...)` mount only scopes normal
+  // routed requests; it does nothing for that raw listener. Without an
+  // explicit pathFilter, the library's own default is '/' (matches every
+  // path — see path-filter.js), so it doesn't self-filter either.
+  // Concretely, that meant every /socket.io/ WebSocket handshake was ALSO
+  // reaching this proxy, failing its room lookup, and writing its 502 error
+  // text onto the socket Socket.IO had already claimed — corrupting the WS
+  // frame stream for every real-time client (confirmed live: "Invalid
+  // WebSocket frame: RSV2 and RSV3 must be clear").
+  //
+  // A plain string pathFilter ('/apps') is checked against req.url — which
+  // is the WRONG field here and broke the feature outright (confirmed live:
+  // "Cannot GET /apps/<roomId>/"). Express's `app.use('/apps/:roomId', ...)`
+  // mount strips that matched prefix from req.url before this middleware
+  // ever runs (req.url becomes just "/"), so a '/apps' string filter never
+  // matches on the normal request path — only req.originalUrl still holds
+  // the true full path there. The raw 'upgrade' listener is the opposite:
+  // it bypasses Express's router entirely, so req.originalUrl doesn't exist
+  // on that bare IncomingMessage — only req.url does, and it's already the
+  // full unstripped path there. A function filter checking both covers both.
+  const appHostProxy = createProxyMiddleware({
     target: 'http://localhost', // placeholder — router below supplies the real target per room
     changeOrigin: true,
     ws: true,
+    pathFilter: (_pathname, req) => (req.originalUrl || req.url || '').startsWith('/apps'),
     pathRewrite: { '^/apps/[^/]+': '' },
     router: (req) => {
       const hosted = getHostedApp(req.params.roomId);
@@ -54,7 +94,8 @@ async function main() {
         res.end?.('This room has no app currently hosted, or it is not reachable.');
       }
     }
-  }));
+  });
+  app.use('/apps/:roomId', appHostProxy);
 
   // Single-VM deployments serve the built client from the same origin as the
   // API/Socket.IO — no separate static host needed, and no CORS/proxy required

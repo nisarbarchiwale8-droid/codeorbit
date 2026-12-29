@@ -23,7 +23,7 @@ import { detectEntry } from '../utils/entrypoint.js';
 export class AppHostError extends Error {
   constructor(code, message) {
     super(message);
-    this.code = code; // 'unsupported_project' | 'no_ports_available' | 'install_failed' | 'start_failed' | 'already_running'
+    this.code = code; // 'disabled' | 'unsupported_project' | 'no_ports_available' | 'install_failed' | 'start_failed' | 'already_running'
   }
 }
 
@@ -219,6 +219,9 @@ function startCustomApp(dir, port, command, app) {
 }
 
 export function startApp(room, files, onUpdate) {
+  if (!config.hostExec) {
+    throw new AppHostError('disabled', 'Live App Hosting is turned off on this server (ENABLE_HOST_EXEC).');
+  }
   if (hostedApps.has(room.id)) {
     throw new AppHostError('already_running', 'An app is already hosted for this room — stop it first.');
   }

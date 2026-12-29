@@ -5,7 +5,7 @@ import '@xterm/xterm/css/xterm.css';
 
 const TERMINAL_ERROR_MESSAGES = {
   forbidden: 'Only the room administrator can use the terminal.',
-  not_configured: 'The integrated terminal is not available on this server.',
+  not_configured: 'The integrated terminal is turned off or not available on this server.',
   already_running: 'A terminal session is already running for this room.',
   spawn_failed: 'Could not start a shell on the server.'
 };

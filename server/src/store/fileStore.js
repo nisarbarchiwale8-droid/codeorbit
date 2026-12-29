@@ -10,7 +10,8 @@ export class FileStore {
     this.data = {
       users: {}, rooms: {}, docStates: {}, snapshots: {},
       audit: {}, aiLog: [], stats: {}, chat: {},
-      contributions: {}, replayLog: {}, aiSummaries: {}
+      contributions: {}, replayLog: {}, aiSummaries: {}, learningProgress: {}, pathProfiles: {}, pathLessons: {},
+      docs: {}
     };
     fs.mkdirSync(dataDir, { recursive: true });
     if (fs.existsSync(this.file)) {
@@ -328,5 +329,95 @@ export class FileStore {
 
   async listAiSummaries(roomId, { limit = 20 } = {}) {
     return (this.data.aiSummaries[roomId] || []).slice(-limit).reverse();
+  }
+
+  // ---- Learning Mode progress (per user, per language — not per room, so
+  // progress in a language follows a student across every room a teacher
+  // enables it in, rather than resetting each time) ----
+  _learningKey(userId, language) {
+    return `${userId}:${language}`;
+  }
+
+  async getLearningProgress(userId, language) {
+    return this.data.learningProgress?.[this._learningKey(userId, language)] || null;
+  }
+
+  async upsertLearningProgress(userId, language, patch) {
+    this.data.learningProgress ||= {};
+    const key = this._learningKey(userId, language);
+    const existing = this.data.learningProgress[key] || {
+      userId, language, masteredChapters: [], currentChapterId: null, currentTaskId: null,
+      hintsUsedByTask: {}, attemptsByTask: {}, startedAt: Date.now()
+    };
+    const updated = { ...existing, ...patch, updatedAt: Date.now() };
+    this.data.learningProgress[key] = updated;
+    this._save();
+    return updated;
+  }
+
+  // Batched for a teacher's class-progress view — one call, not N.
+  async listLearningProgressForUsers(userIds, language) {
+    return userIds
+      .map((id) => this.data.learningProgress?.[this._learningKey(id, language)])
+      .filter(Boolean);
+  }
+
+  // ---- Study Path: one profile per student (chosen branch group, electives,
+  // module progress) and one cached AI lesson per course module. Lessons are
+  // shared by every student, so each is generated once and reused. ----
+  async getPathProfile(userId) {
+    return this.data.pathProfiles?.[userId] || null;
+  }
+
+  async upsertPathProfile(userId, patch) {
+    this.data.pathProfiles ||= {};
+    const existing = this.data.pathProfiles[userId] || { userId, progress: {}, createdAt: Date.now() };
+    const updated = { ...existing, ...patch, userId, updatedAt: Date.now() };
+    this.data.pathProfiles[userId] = updated;
+    this._save();
+    return updated;
+  }
+
+  async getPathLesson(key) {
+    return this.data.pathLessons?.[key] || null;
+  }
+
+  async listPathLessons() {
+    return Object.values(this.data.pathLessons || {});
+  }
+
+  async putPathLesson(key, doc) {
+    this.data.pathLessons ||= {};
+    this.data.pathLessons[key] = { ...doc, key, updatedAt: Date.now() };
+    this._save();
+    return this.data.pathLessons[key];
+  }
+
+  // ---- small named collections for the learning & career features (sourced job facts,
+  // forum posts, classes, revision cards …). Each feature owns its document shape; the
+  // store only keeps them by collection and id. Same interface as MongoStore. ----
+  async getDoc(collection, id) {
+    return this.data.docs?.[collection]?.[id] || null;
+  }
+
+  async listDocs(collection) {
+    return Object.values(this.data.docs?.[collection] || {});
+  }
+
+  async putDoc(collection, id, doc) {
+    this.data.docs ||= {};
+    const bucket = (this.data.docs[collection] ||= {});
+    const saved = { ...doc, id, updatedAt: Date.now() };
+    bucket[id] = saved;
+    this._save();
+    return saved;
+  }
+
+  async deleteDoc(collection, id) {
+    const bucket = this.data.docs?.[collection];
+    if (!bucket?.[id]) return false;
+    delete bucket[id];
+    this._save();
+    return true;
   }
 }

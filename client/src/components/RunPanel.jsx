@@ -5,6 +5,7 @@ const ERROR_MESSAGES = {
   rate_limited: 'Too many run requests — wait a moment and try again.',
   project_too_large: 'This project is too large to run — trim it down first.',
   no_files: 'There is nothing to run yet.',
+  not_runnable: 'This looks like a static HTML/CSS/JS project — use "App live" above to preview it instead of Run.',
   not_configured: 'Code execution is not configured on this server.',
   unauthorized: 'The code execution service rejected this request — it may require authorization or a self-hosted instance.',
   unsupported_language: 'This language is not supported by the code execution service.',

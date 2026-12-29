@@ -1,0 +1,40 @@
+# Render Blueprint for CodeOrbit: one free web service that runs the Node
+# server and serves the built React site from the same address.
+# In Render: New → Blueprint → pick this repository. Render reads this file,
+# then asks for the values marked `sync: false` (paste them into Render's own
+# form, never into a file or a chat).
+services:
+  - type: web
+    name: codeorbit
+    runtime: node
+    plan: free
+    region: singapore          # closest Render region to India
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # The desktop (Electron) workspace isn't used on the server; skip its
+      # ~100 MB download during `npm ci`.
+      - key: ELECTRON_SKIP_BINARY_DOWNLOAD
+        value: "1"
+      # Terminal and Live App Hosting run commands on the server itself, so they
+      # stay off on a public host (see server/src/config.js, hostExec).
+      - key: ENABLE_HOST_EXEC
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      # Required: the free plan wipes local files on every restart, so all data
+      # lives in MongoDB Atlas (free M0 cluster). Paste the connection string.
+      - key: MONGODB_URI
+        sync: false
+      # AI providers with free tiers. Leave one blank if you don't have it.
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

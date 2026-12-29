@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { api } from '../lib/api.js';
 
-const LANGUAGES = ['javascript', 'typescript', 'python', 'java', 'c', 'cpp', 'go', 'rust', 'html', 'css', 'sql', 'markdown'];
+const LANGUAGES = ['javascript', 'typescript', 'python', 'java', 'c', 'cpp', 'csharp', 'go', 'rust', 'php', 'ruby', 'html', 'css', 'sql', 'markdown'];
 
 export default function Dashboard() {
   const { user, logout } = useAuth();
@@ -65,6 +65,59 @@ export default function Dashboard() {
       </header>
 
       <main className="mx-auto max-w-4xl px-6 py-10">
+        <div className="mb-6 grid gap-4 sm:grid-cols-2">
+          <button
+            onClick={() => navigate('/path')}
+            className="flex w-full items-center justify-between rounded-2xl border border-indigo-400/30 bg-gradient-to-r from-indigo-500/15 to-fuchsia-500/10 p-6 text-left hover:border-indigo-300/50"
+          >
+            <div>
+              <div className="text-lg font-semibold text-white">📘 My Study Path</div>
+              <p className="mt-1 text-sm text-slate-300">
+                Your VTU syllabus from semester 1 to 8, taught step by step — easy lessons, quizzes and graded coding practice.
+              </p>
+            </div>
+            <span className="ml-4 shrink-0 text-sm text-indigo-200">Open →</span>
+          </button>
+          <button
+            onClick={() => navigate('/career')}
+            className="flex w-full items-center justify-between rounded-2xl border border-emerald-400/30 bg-gradient-to-r from-emerald-500/15 to-cyan-500/10 p-6 text-left hover:border-emerald-300/50"
+          >
+            <div>
+              <div className="text-lg font-semibold text-white">🧭 Career guide</div>
+              <p className="mt-1 text-sm text-slate-300">
+                Find a track that fits you, see which VTU electives match it, and track the skills you still need.
+              </p>
+            </div>
+            <span className="ml-4 shrink-0 text-sm text-emerald-200">Open →</span>
+          </button>
+          <button
+            onClick={() => navigate('/learn')}
+            className="flex w-full items-center justify-between rounded-2xl border border-amber-400/30 bg-gradient-to-r from-amber-500/15 to-rose-500/10 p-6 text-left hover:border-amber-300/50"
+          >
+            <div>
+              <div className="text-lg font-semibold text-white">🎯 Practice</div>
+              <p className="mt-1 text-sm text-slate-300">
+                Mock tests, revision cards, lab programs, viva and long-answer practice.
+              </p>
+            </div>
+            <span className="ml-4 shrink-0 text-sm text-amber-200">Open →</span>
+          </button>
+          <button
+            onClick={() => navigate('/placement')}
+            className="flex w-full items-center justify-between rounded-2xl border border-sky-400/30 bg-gradient-to-r from-sky-500/15 to-indigo-500/10 p-6 text-left hover:border-sky-300/50"
+          >
+            <div>
+              <div className="text-lg font-semibold text-white">🎓 Placement</div>
+              <p className="mt-1 text-sm text-slate-300">
+                Aptitude, DSA sheet, mock coding rounds, AI mock interviews and your public portfolio.
+              </p>
+            </div>
+            <span className="ml-4 shrink-0 text-sm text-sky-200">Open →</span>
+          </button>
+        </div>
+        <div className="-mt-3 mb-6 text-right">
+          <button onClick={() => navigate('/classes')} className="text-sm text-slate-400 hover:text-white">👩‍🏫 Classes — join your teacher's class, or create one →</button>
+        </div>
         <div className="grid gap-6 sm:grid-cols-2">
           <section className="rounded-2xl border border-white/10 bg-white/5 p-6">
             <h2 className="text-lg font-semibold text-white">Create a room</h2>

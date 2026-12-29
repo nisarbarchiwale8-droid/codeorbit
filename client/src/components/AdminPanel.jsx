@@ -4,7 +4,7 @@ import ContributionHeatmap from './ContributionHeatmap.jsx';
 import ReplayViewer from './ReplayViewer.jsx';
 import TerminalPanel from './TerminalPanel.jsx';
 
-const LANGUAGES = ['javascript', 'typescript', 'python', 'java', 'c', 'cpp', 'go', 'rust', 'html', 'css', 'sql', 'markdown', 'plaintext'];
+const LANGUAGES = ['javascript', 'typescript', 'python', 'java', 'c', 'cpp', 'csharp', 'go', 'rust', 'php', 'ruby', 'html', 'css', 'sql', 'markdown', 'plaintext'];
 const MAX_TEST_CASES = 10;
 const MAX_BREAKOUT_GROUPS = 8;
 
@@ -12,7 +12,8 @@ const HOSTING_ERROR_MESSAGES = {
   forbidden: 'Only the room administrator can manage app hosting.',
   unsupported_project: 'This project needs a package.json (Node app), an index.html (static site), or a custom run command below.',
   no_ports_available: 'No hosting slots are available right now — try again shortly.',
-  already_running: 'An app is already hosted for this room — stop it first.'
+  already_running: 'An app is already hosted for this room — stop it first.',
+  disabled: 'Live App Hosting is turned off on this server, because it would run code directly on the server.'
 };
 
 const SUMMARY_ERROR_MESSAGES = {
@@ -43,6 +44,10 @@ export default function AdminPanel({ room, roomId, emit, on, onClose, roster, on
   const [testCasesBusy, setTestCasesBusy] = useState(false);
   const [draftGroups, setDraftGroups] = useState([]);
   const [breakoutBusy, setBreakoutBusy] = useState(false);
+  const [learnLanguages, setLearnLanguages] = useState([]);
+  const [learnDraftLanguage, setLearnDraftLanguage] = useState(room.learningMode?.language || '');
+  const [learnBusy, setLearnBusy] = useState(false);
+  const [classProgress, setClassProgress] = useState(null);
 
   useEffect(() => {
     if (tab === 'audit') api.getAudit(roomId).then((d) => setAudit(d.entries)).catch(() => {});
@@ -62,8 +67,32 @@ export default function AdminPanel({ room, roomId, emit, on, onClose, roster, on
     if (tab === 'summary') api.listSummaries(roomId).then((d) => setSummaries(d.summaries)).catch(() => {});
     if (tab === 'tests') setDraftTestCases(room.testCases || []);
     if (tab === 'breakout' && !room.breakout?.active) setDraftGroups([]);
+    if (tab === 'learning') {
+      emit('learning:listLanguages', {}, (res) => {
+        if (!res?.ok) return;
+        setLearnLanguages(res.languages);
+        setLearnDraftLanguage((prev) => prev || room.learningMode?.language || res.languages[0]?.language || '');
+      });
+      loadClassProgress();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, roomId, emit]);
+
+  // Only meaningful while Learning Mode is on — the server answers not_enabled
+  // otherwise, which just leaves the table empty rather than erroring.
+  function loadClassProgress() {
+    emit('admin:learningClassProgress', {}, (res) => setClassProgress(res?.ok ? res : null));
+  }
+
+  function setLearningMode(enabled, language) {
+    setLearnBusy(true);
+    emit('admin:setLearningMode', { enabled, language }, (res) => {
+      setLearnBusy(false);
+      if (!res?.ok) { flash(res?.message || 'Could not change Learning Mode.'); return; }
+      flash(enabled ? `Learning Mode on — ${language}` : 'Learning Mode off');
+      if (enabled) loadClassProgress(); else setClassProgress(null);
+    });
+  }
 
   function addGroup() {
     setDraftGroups((prev) => [...prev, { name: `Group ${prev.length + 1}`, memberUserIds: [] }]);
@@ -216,7 +245,7 @@ export default function AdminPanel({ room, roomId, emit, on, onClose, roster, on
       </div>
 
       <div className="flex flex-wrap gap-y-1 border-b border-white/10 text-xs">
-        {['settings', 'snapshots', 'hosting', 'audit', 'stats', 'replay', 'summary', 'tests', 'breakout', 'terminal'].map((t) => (
+        {['settings', 'learning', 'snapshots', 'hosting', 'audit', 'stats', 'replay', 'summary', 'tests', 'breakout', 'terminal'].map((t) => (
           <button key={t} onClick={() => setTab(t)}
             className={`min-w-[64px] flex-1 basis-1/4 py-2 capitalize ${tab === t ? 'border-b-2 border-indigo-400 text-white' : 'text-slate-500 hover:text-slate-300'}`}>
             {t}
@@ -550,10 +579,87 @@ export default function AdminPanel({ room, roomId, emit, on, onClose, roster, on
           </div>
         )}
 
+        {tab === 'learning' && (
+          <div className="space-y-5">
+            <p className="text-xs text-slate-500">
+              Turn on a structured, chapter-by-chapter course for everyone in this room. Students write the code themselves,
+              it's graded by real execution, and an AI tutor gives hints only — never the answer. A chapter unlocks only
+              after they pass every test <em>and</em> explain their solution.
+            </p>
+
+            <div>
+              <label className="mb-1 block text-xs uppercase tracking-wide text-slate-500">Course language</label>
+              <select
+                value={learnDraftLanguage}
+                disabled={learnBusy || learnLanguages.length === 0}
+                onChange={(e) => {
+                  setLearnDraftLanguage(e.target.value);
+                  // Switching language while it's already on re-points the room
+                  // immediately; each student's progress is kept per language.
+                  if (room.learningMode?.enabled) setLearningMode(true, e.target.value);
+                }}
+                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm"
+              >
+                {learnLanguages.map((l) => (
+                  <option key={l.language} value={l.language}>{l.title}</option>
+                ))}
+              </select>
+              {(() => {
+                const picked = learnLanguages.find((l) => l.language === learnDraftLanguage);
+                return picked && <div className="mt-1 text-[11px] text-slate-500">{picked.chapters} chapters · {picked.tasks} graded tasks</div>;
+              })()}
+            </div>
+
+            <ToggleRow
+              label="Learning Mode"
+              description="Shows a Learn button to everyone in the room."
+              checked={Boolean(room.learningMode?.enabled)}
+              onChange={() => {
+                if (learnBusy || !learnDraftLanguage) return;
+                setLearningMode(!room.learningMode?.enabled, learnDraftLanguage);
+              }}
+            />
+
+            {room.learningMode?.enabled && (
+              <div className="border-t border-white/10 pt-4">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-xs uppercase tracking-wide text-slate-500">Class progress</span>
+                  <button onClick={loadClassProgress} className="text-xs text-indigo-300 hover:text-indigo-200">Refresh</button>
+                </div>
+                {!classProgress || classProgress.rows.length === 0 ? (
+                  <p className="text-xs text-slate-500">No one has started yet.</p>
+                ) : (
+                  <ul className="space-y-2">
+                    {classProgress.rows.map((r) => {
+                      const totalTasks = learnLanguages.find((l) => l.language === room.learningMode.language)?.tasks;
+                      return (
+                        <li key={r.userId} className="rounded-lg bg-white/5 px-3 py-2 text-xs">
+                          <div className="flex justify-between">
+                            <span className="font-medium text-white">{r.userName}</span>
+                            <span className="text-slate-400">{r.passedTasks.length}{totalTasks ? `/${totalTasks}` : ''} tasks</span>
+                          </div>
+                          <div className="mt-1 text-slate-500">
+                            {plural(r.masteredChapters.length, 'chapter')} mastered · {plural(r.totalAttempts, 'test run')} · {plural(r.totalHints, 'hint')}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+                <p className="mt-2 text-[11px] text-slate-600">Progress only — you can't see students' code from here.</p>
+              </div>
+            )}
+          </div>
+        )}
+
         {tab === 'terminal' && <TerminalPanel emit={emit} on={on} />}
       </div>
     </div>
   );
+}
+
+function plural(n, noun) {
+  return `${n} ${noun}${n === 1 ? '' : 's'}`;
 }
 
 function ToggleRow({ label, description, checked, onChange }) {

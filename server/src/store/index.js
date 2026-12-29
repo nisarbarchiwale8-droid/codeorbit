@@ -8,6 +8,10 @@ export async function createStore() {
     await store.init();
     return store;
   }
+  if (process.env.RENDER) {
+    console.warn('[store] WARNING: MONGODB_URI is not set on Render. Render\'s free plan wipes local files on every restart, '
+      + 'so accounts, rooms and progress will be LOST. Set MONGODB_URI in the Render dashboard.');
+  }
   const store = new FileStore(config.dataDir);
   await store.init();
   console.log('[store] MONGODB_URI not set — using file store at server/data/db.json');

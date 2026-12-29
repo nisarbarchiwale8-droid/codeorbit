@@ -23,3 +23,7 @@ deploy/.instance-id
 
 # Old local backup archives — not part of the published source.
 _to_delete/
+
+# CD package for submission (copies of files already in the repo)
+CodeOrbit_CD/
+CodeOrbit_CD.zip

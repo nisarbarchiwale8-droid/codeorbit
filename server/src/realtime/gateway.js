@@ -1,9 +1,14 @@
+import { createHash } from 'node:crypto';
 import { Server } from 'socket.io';
 import * as Y from 'yjs';
 import { config, SUPPORTED_LANGUAGES } from '../config.js';
 import { verifyToken } from '../services/tokens.js';
-import { runAgentTurn, runSessionSummary, isRateLimited, AiError } from '../services/ai.js';
+import { runAgentTurn, runSessionSummary, runTutorHint, runTutorExplanationCheck, isRateLimited, AiError } from '../services/ai.js';
 import { resolveVersion, executeProject, PistonError } from '../services/piston.js';
+import {
+  getCurriculum, getChapter, getTask, firstChapterAndTask, firstUnpassedTask, isChapterComplete,
+  isChapterUnlocked, listAvailableLanguages
+} from '../curricula/index.js';
 import {
   startApp, stopApp, getStatus, startAppReaper, AppHostError, setCustomCommand, clearCustomCommand
 } from '../services/appHost.js';
@@ -14,7 +19,7 @@ import {
 import { detectEntry } from '../utils/entrypoint.js';
 import { sanitizeText, isValidFilePath, slugify } from '../utils/sanitize.js';
 import { newId } from '../utils/ids.js';
-import { defaultExtensionForLanguage } from '../utils/language.js';
+import { defaultExtensionForLanguage, inferLanguageFromPath } from '../utils/language.js';
 import {
   canEdit, canView, canSpeak, canUseAi, isAdmin, soleAdmin, aiAutoApplyEnabled, canEditFile
 } from './permissions.js';
@@ -63,6 +68,12 @@ function broadcastFileEditTreeChanges(io, roomId, edits) {
 function requireMember(room, userId) {
   const member = room.members?.[userId];
   return member || null;
+}
+
+// Fingerprint of a submitted solution — what Learning Mode stores to remember
+// "the server watched exactly this code pass every test".
+function hashCode(code) {
+  return createHash('sha256').update(code).digest('hex');
 }
 
 // Called from server/src/routes/admin.js right after a super admin suspends a
@@ -166,6 +177,11 @@ export function createGateway(httpServer, store) {
             language: freshRoom.language, docLocked: freshRoom.docLocked,
             aiPolicy: freshRoom.aiPolicy, ownerId: freshRoom.ownerId,
             testCases: freshRoom.testCases || [],
+            // Without this, a student joining a room where a teacher already
+            // enabled Learning Mode would never find out — the client only
+            // learns about toggles via the live room:learningModeChanged event,
+            // which a late joiner has already missed.
+            learningMode: freshRoom.learningMode || { enabled: false, language: null },
             breakout: freshRoom.breakout || { active: false, groups: [] }
           },
           you: { role: freshRoom.members[socket.user.id].role, color: socket.user.color },
@@ -314,6 +330,24 @@ export function createGateway(httpServer, store) {
       }
       const entryPath = (path && files.some((f) => f.path === path)) ? path : detectEntry(files, { preferredLanguage: room.language });
       if (!entryPath) return ack?.({ error: 'no_files', message: 'There is nothing to run yet.' });
+
+      // Piston executes one file as a standalone program — it has no browser,
+      // no DOM, no CSS engine. A static HTML/CSS/JS project (the AI copilot
+      // happily builds these — see buildSystemPrompt above) isn't a "program"
+      // in that sense at all, so feeding index.html into e.g. the javascript
+      // runtime doesn't degrade gracefully: Piston tries to run it as source
+      // in that language and produces a raw, confusing stack trace instead of
+      // real output (confirmed live). Detect that case up front and point at
+      // the feature that actually renders it — App hosting — rather than
+      // pretending Run is the right tool here.
+      const entryLanguage = inferLanguageFromPath(entryPath);
+      const isStaticWebProject = entryLanguage === 'html' || files.some((f) => f.path === 'index.html' || f.path.endsWith('/index.html'));
+      if (isStaticWebProject) {
+        return ack?.({
+          error: 'not_runnable',
+          message: 'This looks like a static HTML/CSS/JS project — Piston runs a single program, not a browser page. Use "App live" (top of the editor) to preview it instead.'
+        });
+      }
 
       try {
         const version = await resolveVersion(room.language);
@@ -575,6 +609,309 @@ export function createGateway(httpServer, store) {
         detail: JSON.stringify(aiPolicy)
       });
       ack?.({ ok: true });
+    });
+
+    // ---- Learning Mode — a teacher/room-admin-gated structured curriculum,
+    // graded the same way test-case grading already works (real code, real
+    // Piston execution, no simulation), with an AI tutor that can only ever
+    // produce hints (see runTutorHint's own comment in ai.js for why that's
+    // structural, not just a prompt instruction). A chapter is "mastered"
+    // only once every one of its tasks has both passed real tests AND had
+    // its explanation approved — never just "tests passed". ----
+    socket.on('admin:setLearningMode', async ({ roomId, enabled, language }, ack) => {
+      const room = await store.findRoomById(roomId);
+      const acting = room && requireMember(room, socket.user.id);
+      if (!room || !isAdmin(acting)) return ack?.({ error: 'forbidden' });
+      if (enabled && !getCurriculum(language)) {
+        return ack?.({ error: 'unknown_language', message: `No curriculum is available yet for "${language}".` });
+      }
+      const learningMode = { enabled: Boolean(enabled), language: enabled ? language : null };
+      await store.updateRoom(roomId, { learningMode });
+      io.to(`room:${roomId}`).emit('room:learningModeChanged', learningMode);
+      await logAdminAction(store, roomId, {
+        actorId: socket.user.id, actorName: socket.user.name, action: 'learning_mode_change',
+        detail: JSON.stringify(learningMode)
+      });
+      ack?.({ ok: true, learningMode });
+    });
+
+    // Drives the teacher's language picker from what actually has a curriculum,
+    // instead of the client hardcoding a list that silently drifts the moment a
+    // language is added or removed server-side.
+    socket.on('learning:listLanguages', async ({ roomId }, ack) => {
+      const room = await store.findRoomById(roomId);
+      const member = room && requireMember(room, socket.user.id);
+      if (!room || !member || !canView(room, member)) return ack?.({ error: 'forbidden' });
+      const languages = listAvailableLanguages().map((language) => {
+        const curriculum = getCurriculum(language);
+        return {
+          language, title: curriculum.title,
+          chapters: curriculum.chapters.length,
+          tasks: curriculum.chapters.reduce((n, c) => n + c.tasks.length, 0)
+        };
+      });
+      ack?.({ ok: true, languages });
+    });
+
+    socket.on('learning:getCurriculum', async ({ roomId }, ack) => {
+      const room = await store.findRoomById(roomId);
+      const member = room && requireMember(room, socket.user.id);
+      if (!room || !member || !canView(room, member)) return ack?.({ error: 'forbidden' });
+      const learningMode = room.learningMode;
+      if (!learningMode?.enabled) return ack?.({ error: 'not_enabled' });
+      const curriculum = getCurriculum(learningMode.language);
+      if (!curriculum) return ack?.({ error: 'unknown_language' });
+
+      let progress = await store.getLearningProgress(socket.user.id, learningMode.language);
+      if (!progress) {
+        const first = firstChapterAndTask(learningMode.language);
+        progress = await store.upsertLearningProgress(socket.user.id, learningMode.language, {
+          currentChapterId: first?.chapterId ?? null, currentTaskId: first?.taskId ?? null, passedTasks: []
+        });
+      }
+
+      const passedTasks = progress.passedTasks || [];
+      const chapters = curriculum.chapters.map((c) => ({
+        id: c.id, title: c.title, taskCount: c.tasks.length,
+        mastered: (progress.masteredChapters || []).includes(c.id),
+        unlocked: isChapterUnlocked(learningMode.language, c.id, progress.masteredChapters),
+        tasksPassed: c.tasks.filter((t) => passedTasks.includes(t.id)).length,
+        // Titles only — never prompts/test cases — so the whole syllabus is
+        // visible up front (including locked chapters, so a student can see
+        // what's ahead) without exposing anything gradable.
+        tasks: c.tasks.map((t) => ({ id: t.id, title: t.title, passed: passedTasks.includes(t.id) }))
+      }));
+
+      ack?.({
+        ok: true, curriculumTitle: curriculum.title, chapters,
+        progress: { currentChapterId: progress.currentChapterId, currentTaskId: progress.currentTaskId, masteredChapters: progress.masteredChapters || [] }
+      });
+    });
+
+    socket.on('learning:getTask', async ({ roomId, chapterId, taskId }, ack) => {
+      const room = await store.findRoomById(roomId);
+      const member = room && requireMember(room, socket.user.id);
+      if (!room || !member || !canView(room, member)) return ack?.({ error: 'forbidden' });
+      const learningMode = room.learningMode;
+      if (!learningMode?.enabled) return ack?.({ error: 'not_enabled' });
+      if (!getChapter(learningMode.language, chapterId)) return ack?.({ error: 'unknown_chapter' });
+
+      const progress = await store.getLearningProgress(socket.user.id, learningMode.language);
+      if (!isChapterUnlocked(learningMode.language, chapterId, progress?.masteredChapters)) {
+        return ack?.({ error: 'locked', message: 'Finish the previous chapter first.' });
+      }
+
+      const chapter = getChapter(learningMode.language, chapterId);
+      const task = getTask(learningMode.language, chapterId, taskId);
+      if (!chapter || !task) return ack?.({ error: 'unknown_task' });
+
+      ack?.({
+        ok: true,
+        chapter: { id: chapter.id, title: chapter.title, concept: chapter.concept },
+        task: { id: task.id, title: task.title, prompt: task.prompt, starterCode: task.starterCode },
+        passed: (progress?.passedTasks || []).includes(task.id)
+      });
+    });
+
+    socket.on('learning:submitTask', async ({ roomId, chapterId, taskId, code }, ack) => {
+      const room = await store.findRoomById(roomId);
+      const member = room && requireMember(room, socket.user.id);
+      if (!room || !member || !canView(room, member)) return ack?.({ error: 'forbidden' });
+      const learningMode = room.learningMode;
+      if (!learningMode?.enabled) return ack?.({ error: 'not_enabled' });
+      if (isRateLimited(`learning:user:${socket.user.id}`, config.limits.gradingRunsPerUserPerMin) ||
+          isRateLimited(`learning:room:${roomId}`, config.limits.gradingRunsPerRoomPerMin)) {
+        return ack?.({ error: 'rate_limited', message: 'Too many submissions — wait a moment and try again.' });
+      }
+      const task = getTask(learningMode.language, chapterId, taskId);
+      if (!task) return ack?.({ error: 'unknown_task' });
+      if (typeof code !== 'string' || code.length === 0 || code.length > config.limits.maxRunProjectChars) {
+        return ack?.({ error: 'invalid_code' });
+      }
+      // Checked before spending any Piston executions — a locked chapter's
+      // tests shouldn't even run.
+      const progressBefore = await store.getLearningProgress(socket.user.id, learningMode.language);
+      if (!isChapterUnlocked(learningMode.language, chapterId, progressBefore?.masteredChapters)) {
+        return ack?.({ error: 'locked', message: 'Finish the previous chapter first.' });
+      }
+
+      let version;
+      try {
+        version = await resolveVersion(learningMode.language);
+      } catch (err) {
+        if (err instanceof PistonError) return ack?.({ error: err.code, message: err.message });
+        return ack?.({ error: 'upstream_error', message: 'Unexpected error resolving the runtime version.' });
+      }
+
+      const entryPath = `main.${defaultExtensionForLanguage(learningMode.language)}`;
+      const results = [];
+      for (const tc of task.testCases) {
+        try {
+          // A test case may carry a hidden `prefix` — for SQL, the CREATE TABLE /
+          // INSERT fixture that gives the student's query something to run
+          // against. Different data per test is what stops a query that just
+          // hard-codes the expected rows from passing. Server-side only: the
+          // student only ever sees the schema, never these rows.
+          const source = tc.prefix ? `${tc.prefix}\n${code}` : code;
+          const result = await executeProject({
+            language: learningMode.language, version, files: [{ path: entryPath, content: source }], entryPath, stdin: tc.input || ''
+          });
+          const actual = (result.run.stdout || '').trim();
+          results.push({ id: tc.id, pass: actual === tc.expected.trim(), actual, expected: tc.expected, stderr: result.run.stderr });
+        } catch (err) {
+          results.push({ id: tc.id, pass: false, error: err instanceof PistonError ? err.code : 'upstream_error' });
+        }
+      }
+      const allPassed = results.length > 0 && results.every((r) => r.pass);
+
+      const attemptsByTask = { ...(progressBefore?.attemptsByTask || {}) };
+      attemptsByTask[taskId] = (attemptsByTask[taskId] || 0) + 1;
+
+      // The server — not the client — is the only thing that gets to say "this
+      // exact code passed every test": record a hash of it here, and
+      // learning:submitExplanation refuses to count an explanation for
+      // anything else. Without this, that handler would be taking the
+      // client's word that grading happened at all, and a raw socket call
+      // could skip straight to the explanation step with arbitrary code.
+      // Cleared on a failing run of the same task so the marker can never
+      // outlive the result that earned it.
+      const pendingExplanation = allPassed
+        ? { chapterId, taskId, codeHash: hashCode(code) }
+        : (progressBefore?.pendingExplanation?.taskId === taskId ? null : (progressBefore?.pendingExplanation ?? null));
+      await store.upsertLearningProgress(socket.user.id, learningMode.language, { attemptsByTask, pendingExplanation });
+
+      // allPassed alone does NOT advance progress or unlock the next chapter —
+      // that only happens once learning:submitExplanation also approves the
+      // student's own explanation of their working code. See this block's
+      // top comment for why that two-step gate exists.
+      ack?.({ ok: true, allPassed, results, requiresExplanation: allPassed });
+    });
+
+    socket.on('learning:requestHint', async ({ roomId, chapterId, taskId, code, question }, ack) => {
+      const room = await store.findRoomById(roomId);
+      const member = room && requireMember(room, socket.user.id);
+      if (!room || !member || !canView(room, member)) return ack?.({ error: 'forbidden' });
+      const learningMode = room.learningMode;
+      if (!learningMode?.enabled) return ack?.({ error: 'not_enabled' });
+      if (isRateLimited(`user:${socket.user.id}`, config.limits.aiPerUserPerMin) ||
+          isRateLimited(`room:${roomId}`, config.limits.aiPerRoomPerMin)) {
+        return ack?.({ error: 'rate_limited' });
+      }
+      const task = getTask(learningMode.language, chapterId, taskId);
+      if (!task) return ack?.({ error: 'unknown_task' });
+      const progress = await store.getLearningProgress(socket.user.id, learningMode.language);
+      if (!isChapterUnlocked(learningMode.language, chapterId, progress?.masteredChapters)) {
+        return ack?.({ error: 'locked', message: 'Finish the previous chapter first.' });
+      }
+
+      let result;
+      try {
+        result = await runTutorHint({ task, studentCode: String(code || ''), question: sanitizeText(question || '', 500) });
+      } catch (err) {
+        if (err instanceof AiError) return ack?.({ error: err.code, message: err.message });
+        console.error('[learning] unexpected error getting hint:', err.message);
+        return ack?.({ error: 'upstream_error', message: 'Unexpected error getting a hint.' });
+      }
+
+      const hintsUsedByTask = { ...(progress?.hintsUsedByTask || {}) };
+      hintsUsedByTask[taskId] = (hintsUsedByTask[taskId] || 0) + 1;
+      await store.upsertLearningProgress(socket.user.id, learningMode.language, { hintsUsedByTask });
+
+      ack?.({ ok: true, hint: result.hint, hintsUsedForTask: hintsUsedByTask[taskId] });
+    });
+
+    socket.on('learning:submitExplanation', async ({ roomId, chapterId, taskId, code, explanation }, ack) => {
+      const room = await store.findRoomById(roomId);
+      const member = room && requireMember(room, socket.user.id);
+      if (!room || !member || !canView(room, member)) return ack?.({ error: 'forbidden' });
+      const learningMode = room.learningMode;
+      if (!learningMode?.enabled) return ack?.({ error: 'not_enabled' });
+      if (isRateLimited(`user:${socket.user.id}`, config.limits.aiPerUserPerMin) ||
+          isRateLimited(`room:${roomId}`, config.limits.aiPerRoomPerMin)) {
+        return ack?.({ error: 'rate_limited' });
+      }
+      const task = getTask(learningMode.language, chapterId, taskId);
+      if (!task) return ack?.({ error: 'unknown_task' });
+      const text = sanitizeText(explanation, 2000);
+      if (!text) return ack?.({ error: 'empty_explanation' });
+      if (typeof code !== 'string' || code.length === 0) return ack?.({ error: 'invalid_code' });
+
+      const progress = await store.getLearningProgress(socket.user.id, learningMode.language);
+      if (!isChapterUnlocked(learningMode.language, chapterId, progress?.masteredChapters)) {
+        return ack?.({ error: 'locked', message: 'Finish the previous chapter first.' });
+      }
+      // The explanation only counts for code this server itself watched pass
+      // every test — see the pendingExplanation comment in learning:submitTask.
+      // Checked before the AI call so a bypassed client can't even spend a
+      // model request on code that was never graded.
+      const pending = progress?.pendingExplanation;
+      if (!pending || pending.taskId !== taskId || pending.codeHash !== hashCode(code)) {
+        return ack?.({
+          error: 'tests_not_passed',
+          message: 'Pass every test with this exact code first — then explain it. If you changed your code since, run the tests again.'
+        });
+      }
+
+      let checkResult;
+      try {
+        checkResult = await runTutorExplanationCheck({ task, studentCode: code, explanation: text });
+      } catch (err) {
+        if (err instanceof AiError) return ack?.({ error: err.code, message: err.message });
+        console.error('[learning] unexpected error checking explanation:', err.message);
+        return ack?.({ error: 'upstream_error', message: 'Unexpected error checking your explanation.' });
+      }
+
+      if (!checkResult.passed) {
+        return ack?.({ ok: true, passed: false, feedback: checkResult.feedback });
+      }
+
+      const passedTasks = Array.from(new Set([...(progress?.passedTasks || []), taskId]));
+      const chapterNowComplete = isChapterComplete(learningMode.language, chapterId, passedTasks);
+      const masteredChapters = chapterNowComplete
+        ? Array.from(new Set([...(progress?.masteredChapters || []), chapterId]))
+        : (progress?.masteredChapters || []);
+      // null once every task is passed — the curriculum is finished, and the
+      // pointer simply stays where it was rather than pointing at nothing.
+      const next = firstUnpassedTask(learningMode.language, passedTasks);
+
+      const updated = await store.upsertLearningProgress(socket.user.id, learningMode.language, {
+        passedTasks, masteredChapters,
+        // Spent — one explanation approval per graded pass, not reusable.
+        pendingExplanation: null,
+        currentChapterId: next?.chapterId ?? progress?.currentChapterId ?? null,
+        currentTaskId: next?.taskId ?? progress?.currentTaskId ?? null
+      });
+
+      ack?.({
+        ok: true, passed: true, feedback: checkResult.feedback, chapterComplete: chapterNowComplete,
+        curriculumComplete: next === null, next,
+        progress: { currentChapterId: updated.currentChapterId, currentTaskId: updated.currentTaskId, masteredChapters: updated.masteredChapters }
+      });
+    });
+
+    // Teacher-only visibility into the whole class's progress — no code
+    // access, just curriculum position, same "metadata not content" spirit
+    // as the platform admin console.
+    socket.on('admin:learningClassProgress', async ({ roomId }, ack) => {
+      const room = await store.findRoomById(roomId);
+      const acting = room && requireMember(room, socket.user.id);
+      if (!room || !isAdmin(acting)) return ack?.({ error: 'forbidden' });
+      const learningMode = room.learningMode;
+      if (!learningMode?.enabled) return ack?.({ error: 'not_enabled' });
+
+      const userIds = Object.keys(room.members || {});
+      const rows = await store.listLearningProgressForUsers(userIds, learningMode.language);
+      const withNames = await Promise.all(rows.map(async (r) => {
+        const user = await store.findUserById(r.userId);
+        return {
+          userId: r.userId, userName: user?.name || 'Unknown',
+          masteredChapters: r.masteredChapters || [], passedTasks: r.passedTasks || [],
+          totalHints: Object.values(r.hintsUsedByTask || {}).reduce((a, b) => a + b, 0),
+          totalAttempts: Object.values(r.attemptsByTask || {}).reduce((a, b) => a + b, 0)
+        };
+      }));
+
+      ack?.({ ok: true, rows: withNames, curriculumTitle: getCurriculum(learningMode.language)?.title });
     });
 
     socket.on('admin:closeRoom', async ({ roomId }, ack) => {

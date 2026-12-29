@@ -1,0 +1,3121 @@
+{
+ "program": "VTU 2022 scheme — first year, \"CSE Stream\" (Computer Science & Engineering and allied branches)",
+ "source": "https://vtu.ac.in/pdf/2022syll/csesch.pdf",
+ "note": "The scheme applies to \"CSE/ISE and allied branches\". It does not list branch names; confirm with the college that AI&ML follows this stream.",
+ "documentOf": {
+  "BCHES202": "BCHES102",
+  "BCEDK203": "BCEDK103",
+  "BPHYS202": "BPHYS102",
+  "BPOPS203": "BPOPS103"
+ },
+ "groups": {
+  "physics": {
+   "label": "Physics group (Physics in sem 1, Chemistry in sem 2)",
+   "sem1": {
+    "fixed": [
+     "BMATS101",
+     "BPHYS102",
+     "BPOPS103"
+    ],
+    "choices": [
+     {
+      "id": "ESC-I",
+      "label": "Engineering Science Course-I (choose one)",
+      "rule": "CSE/ISE students may not pick BESCK104E (Introduction to C)",
+      "options": [
+       "BESCK104A",
+       "BESCK104B",
+       "BESCK104C",
+       "BESCK104D"
+      ]
+     },
+     {
+      "id": "ETC-I|PLC-I",
+      "label": "Emerging Technology Course-I OR Programming Language Course-I (choose one; the other group is taken in sem 2)",
+      "rule": "ETC in sem 1 ⇒ PLC in sem 2, and vice versa",
+      "options": [
+       "BETCK105A",
+       "BETCK105B",
+       "BETCK105C",
+       "BETCK105D",
+       "BETCK105E",
+       "BETCK105F",
+       "BETCK105G",
+       "BETCK105H",
+       "BETCK105I",
+       "22ETC15J",
+       "BPLCK105A",
+       "BPLCK105B",
+       "BPLCK105C",
+       "BPLCK105D"
+      ]
+     },
+     {
+      "id": "AEC",
+      "label": "Communicative English OR Professional Writing Skills in English",
+      "rule": "one of the two now, the other in sem 2",
+      "options": [
+       "BENGK106",
+       "BPWSK106"
+      ]
+     },
+     {
+      "id": "HSMC",
+      "label": "Samskrutika Kannada / Balake Kannada OR Indian Constitution",
+      "rule": "one now, the other in sem 2",
+      "options": [
+       "BKSKK107",
+       "BKBKK107",
+       "BICOK107"
+      ]
+     },
+     {
+      "id": "AEC/SDC",
+      "label": "Innovation and Design Thinking OR Scientific Foundations of Health",
+      "rule": "one now, the other in sem 2",
+      "options": [
+       "BIDTK158",
+       "BSFHK158"
+      ]
+     }
+    ]
+   },
+   "sem2": {
+    "fixed": [
+     "BMATS201",
+     "BCHES202",
+     "BCEDK203"
+    ],
+    "choices": [
+     {
+      "id": "ESC-II",
+      "label": "Engineering Science Course-II (choose one)",
+      "rule": "no repeat of the sem-1 ESC course; not BESCK204E for CSE/ISE",
+      "options": [
+       "BESCK204A",
+       "BESCK204B",
+       "BESCK204C",
+       "BESCK204D"
+      ]
+     },
+     {
+      "id": "PLC-II|ETC-II",
+      "label": "the group NOT taken in sem 1",
+      "rule": "PLC in sem 2 if ETC was taken in sem 1, and vice versa",
+      "options": [
+       "BPLCK205A",
+       "BPLCK205B",
+       "BPLCK205C",
+       "BPLCK205D",
+       "BETCK205A",
+       "BETCK205B",
+       "BETCK205C",
+       "BETCK205D",
+       "BETCK205E",
+       "BETCK205F",
+       "BETCK205G",
+       "BETCK205H",
+       "BETCK205I",
+       "22ETC15J"
+      ]
+     },
+     {
+      "id": "AEC",
+      "label": "the English course not taken in sem 1",
+      "rule": "",
+      "options": [
+       "BENGK206",
+       "BPWSK206"
+      ]
+     },
+     {
+      "id": "HSMC",
+      "label": "the course not taken in sem 1",
+      "rule": "",
+      "options": [
+       "BKSKK207",
+       "BKBKK207",
+       "BICOK207"
+      ]
+     },
+     {
+      "id": "AEC/SDC",
+      "label": "the course not taken in sem 1",
+      "rule": "",
+      "options": [
+       "BIDTK258",
+       "BSFHK258"
+      ]
+     }
+    ]
+   }
+  },
+  "chemistry": {
+   "label": "Chemistry group (Chemistry in sem 1, Physics in sem 2)",
+   "sem1": {
+    "fixed": [
+     "BMATS101",
+     "BCHES102",
+     "BCEDK103"
+    ],
+    "choices": [
+     {
+      "id": "ESC-I",
+      "label": "Engineering Science Course-I (choose one)",
+      "rule": "not BESCK104E for CSE/ISE",
+      "options": [
+       "BESCK104A",
+       "BESCK104B",
+       "BESCK104C",
+       "BESCK104D"
+      ]
+     },
+     {
+      "id": "ETC-I|PLC-I",
+      "label": "Emerging Technology Course-I OR Programming Language Course-I (choose one)",
+      "rule": "the other group in sem 2",
+      "options": [
+       "BETCK105A",
+       "BETCK105B",
+       "BETCK105C",
+       "BETCK105D",
+       "BETCK105E",
+       "BETCK105F",
+       "BETCK105G",
+       "BETCK105H",
+       "BETCK105I",
+       "22ETC15J",
+       "BPLCK105A",
+       "BPLCK105B",
+       "BPLCK105C",
+       "BPLCK105D"
+      ]
+     },
+     {
+      "id": "AEC",
+      "label": "Professional Writing Skills OR Communicative English",
+      "rule": "",
+      "options": [
+       "BPWSK106",
+       "BENGK106"
+      ]
+     },
+     {
+      "id": "HSMC",
+      "label": "Indian Constitution OR Kannada",
+      "rule": "",
+      "options": [
+       "BICOK107",
+       "BKSKK107",
+       "BKBKK107"
+      ]
+     },
+     {
+      "id": "AEC/SDC",
+      "label": "Scientific Foundations of Health OR Innovation and Design Thinking",
+      "rule": "",
+      "options": [
+       "BSFHK158",
+       "BIDTK158"
+      ]
+     }
+    ]
+   },
+   "sem2": {
+    "fixed": [
+     "BMATS201",
+     "BPHYS202",
+     "BPOPS203"
+    ],
+    "choices": [
+     {
+      "id": "ESC-II",
+      "label": "Engineering Science Course-II (choose one)",
+      "rule": "",
+      "options": [
+       "BESCK204A",
+       "BESCK204B",
+       "BESCK204C",
+       "BESCK204D"
+      ]
+     },
+     {
+      "id": "PLC-II|ETC-II",
+      "label": "the group NOT taken in sem 1",
+      "rule": "",
+      "options": [
+       "BPLCK205A",
+       "BPLCK205B",
+       "BPLCK205C",
+       "BPLCK205D",
+       "BETCK205A",
+       "BETCK205B",
+       "BETCK205C",
+       "BETCK205D",
+       "BETCK205E",
+       "BETCK205F",
+       "BETCK205G",
+       "BETCK205H",
+       "BETCK205I",
+       "22ETC15J"
+      ]
+     },
+     {
+      "id": "AEC",
+      "label": "the English course not taken in sem 1",
+      "rule": "",
+      "options": [
+       "BENGK206",
+       "BPWSK206"
+      ]
+     },
+     {
+      "id": "HSMC",
+      "label": "the course not taken in sem 1",
+      "rule": "",
+      "options": [
+       "BKSKK207",
+       "BKBKK207",
+       "BICOK207"
+      ]
+     },
+     {
+      "id": "AEC/SDC",
+      "label": "the course not taken in sem 1",
+      "rule": "",
+      "options": [
+       "BIDTK258",
+       "BSFHK258"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "courses": {
+  "22ETC15J": {
+   "code": "22ETC15J",
+   "altCodes": [],
+   "title": "INTRODUCTION TO EMBEDDED SYSTEMS",
+   "semester": 2,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 3,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "To teach students",
+    "Introductory topics of Embedded System design",
+    "Characteristics & attributes of Embedded System",
+    "Introduction of Embedded System Software and Hardware development",
+    "RTOS based Embedded system design"
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction: Embedded Systems and general purpose computer systems, history, classifications,\napplications and purpose of embedded systems Chapter 1 – Text 1\nCore of Embedded Systems : Microprocessors and microcontrollers, RISC and CISC controllers, Big\nendian and Little endian processors, Application specific ICs, Programmable logic devices, COTS,\nsensors and actuators, communication interface, embedded firmware, other system components,\nPCB and passive components Chapter 2 – Text 1"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Characteristics and quality attributes of embedded systems: Characteristics, Operational and\nnonoperational quality attributes, application specific embedded system - washing machine, domain\nspecific – automotive Chapter 3 & 4 – Text 1"
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Hardware Software Co design and Program Modelling : Fundamental issues in Hardware\nSoftware Co-design, Computational models in Embedded System Design Chapter 7 – Text 1: 7.1, 7.2\nEmbedded Hardware Design and Development: Analog Electronic Components, Digital Electronic\nComponents, VLSI & Integrated Circuit Design, Electronic Design Automation Tools\nChapter 8 – Text 1: 8.1, 8.2, 8.3, 8.4"
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Embedded Firmware Design and Development: Embedded Firmware Design Approaches,\nEmbedded Firmware Development Languages Chapter 9 – Text 1: 9.1, 9.2\nEmbedded System Development Environments: Types of files generated on cross compilation (\nonly explanation – programming codes need not be dealt), disassemble/decompliler, Simulators,\nEmulators and Debugging Chapter 13 – Text 1: 13.2, 13.3,13.4"
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Real-time Operating System(RTOS) based Embedded System Design:\nOperating System basics, Types of Operating Systems, Tasks, Process and Threads, Multiprocessing\nand Multitasking, Task Scheduling Chapter 10 – Text 1: 10.1 to 10.5"
+    }
+   ],
+   "outcomes": [
+    "Explain characteristics of Embedded System design",
+    "Acquire knowledge about basic concepts of circuit emulators, debugging and RTOS",
+    "Analyse embedded system software and hardware requirements",
+    "Develop programming skills in embedded systems for various applications.",
+    "Design basic embedded system for real time applications"
+   ],
+   "practical": null,
+   "textbooks": [
+    "Shibu K V, “Introduction to Embedded Systems”, Second Edition, McGraw Hill Educatiion"
+   ],
+   "references": [],
+   "flags": [],
+   "sourceFile": "22ETC15J.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/22ETC15J.pdf",
+   "textQuality": "ok"
+  },
+  "BCEDK103": {
+   "code": "BCEDK103",
+   "altCodes": [
+    "203"
+   ],
+   "title": "Computer Aided Engineering Drawing (Common to All )",
+   "semester": 2,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 2,
+    "T": 0,
+    "P": 2,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": null,
+   "objectives": [
+    "CLO1: To understand the basic principles and conventions of engineering drawing",
+    "CLO2: To use drawing as a communication mode",
+    "CLO3: To generate pictorial views using CAD software",
+    "CLO4: To understand the development of surfaces",
+    "CLO5: To visualize engineering components"
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction: for CIE only\nSignificance of Engineering drawing, BIS Conventions of Engineering Drawing, Free hand sketching of engineering\ndrawing, Scales. Introduction to Computer Aided Drafting software, Co-ordinate system and reference planes HP, VP,\nRPP & LPP of 2D/3D environment. Selection of drawing sheet size and scale. Commands and creation of Lines,\ncoordinate points, axes, polylines, square, rectangle, polygons, splines, circles, ellipse, text, move, copy, off-set,\nmirror, rotate, trim, extend, break, chamfer, fillet and curves.\nOrthographic Projections of Points, Lines and Planes:\nIntroduction to Orthographic projections: Orthographic projections of points in 1st and 3rd quadrants.\nOrthographic projections of lines (Placed in First quadrant only).\nOrthographic projections of planes viz triangle, square, rectangle, pentagon, hexagon, and circular laminae (Placed in\nFirst quadrant only using change of position method).\nApplication on projections of Lines & Planes (For CIE only)"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Orthographic Projection of Solids:\nOrthographic projection of right regular solids (Solids Resting on HP only): Prisms & Pyramids (triangle, square,\nrectangle, pentagon, hexagon), Cylinders, Cones, Cubes &Tetrahedron.\n\nProjections of Frustum of cone and pyramids (For practice only, not for CIE and SEE).\n\nPage 1of 4"
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Isometric Projections:\nIsometric scale, Isometric projection of hexahedron (cube), right regular prisms, pyramids, cylinders, cones and\nspheres. Isometric projection of combination of two simple solids.\nConversion of simple isometric drawings into orthographic views.\nProblems on applications of Isometric projections of simple objects / engineering components.\nIntroduction to drawing views using 3D environment (For CIE only)."
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Development of Lateral Surfaces of Solids:\nDevelopment of lateral surfaces of right regular prisms, cylinders, pyramids and cones resting with base on HP only.\nDevelopment of lateral surfaces of their frustums and truncations.\nProblems on applications of development of lateral surfaces like funnels and trays.\nProblems on applications of development of lateral surfaces of transition pieces connecting circular duct and\nrectangular duct (For CIE Only)"
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Multidisciplinary Applications & Practice (For CIE Only):\nFree hand Sketching; True free hand, Guided Free hand, Roads, Buildings, Utensils, Hand tools & Furniture’s etc\nDrawing Simple Mechanisms; Bicycles, Tricycles, Gear trains, Ratchets, two-wheeler cart &Four-wheeler carts to\ndimensions etc\nElectric Wiring and lighting diagrams; Like, Automatic fire alarm, Call bell system, UPS system, Basic power\ndistribution system using suitable software\nBasic Building Drawing; Like, Architectural floor plan, basic foundation drawing, steel structures- Frames, bridges,\ntrusses using Auto CAD or suitable software,\nElectronics Engineering Drawings- Like, Simple Electronics Circuit Drawings, practice on layers concept.\nGraphs & Charts: Like, Column chart, Pie chart, Line charts, Gantt charts, etc. using Microsoft Excel or any\nsuitable software."
+    }
+   ],
+   "outcomes": [
+    "Drawand communicate the objects with definite shape and dimensions",
+    "Recognize andDraw the shape and size of objects through different views",
+    "Develop the lateral surfaces of the object",
+    "Create a Drawing views using CAD software.",
+    "Identify the interdisciplinary engineering components or systems through its graphical representation. Page 2of 4"
+   ],
+   "practical": null,
+   "textbooks": [],
+   "references": [],
+   "flags": [
+    "no-textbooks"
+   ],
+   "sourceFile": "BCEDK103.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BCEDK103.pdf",
+   "textQuality": "ok"
+  },
+  "BCHES102": {
+   "code": "BCHES102",
+   "altCodes": [
+    "202"
+   ],
+   "title": "Applied Chemistry for CSE Stream",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": null,
+   "credits": 4,
+   "ltps": {
+    "L": 2,
+    "T": 2,
+    "P": 2,
+    "S": 0
+   },
+   "examHours": null,
+   "type": "Integrated",
+   "objectives": [
+    "To enable students to acquire knowledge on principles of chemistry for engineering applications.",
+    "To develop an intuitive understanding of chemistry by emphasizing the related branches of engineering.",
+    "To provide students with a solid foundation in analytical reasoning required to solve societal problems."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": "Sensors and Energy Systems",
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Sensors: Introduction, working, principle and applications of Conductometric sensors, Electrochemical sensors, Thermometric sensors (Flame photometry) and Optical sensors (colorimetry). Sensors for the measurement of dissolved oxygen (DO). Electrochemical sensors for the pharmaceuticals. Electrochemical gas sensors for SOx and NOx. Disposable sensors in the detection of biomolecules and pesticides.\nEnergy Systems: Introduction to batteries, construction, working and applications of Lithium ion and Sodium ion batteries. Quantum Dot Sensitized Solar Cells (QDSSC's) - Principle, Properties and Applications.\nSelf-learning: Types of electrochemical sensor, Gas sensor - O2 sensor, Biosensor - Glucose sensors."
+    },
+    {
+     "n": 2,
+     "title": "Materials for Memory and Display Systems",
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Memory Devices: Introduction, Basic concepts of electronic memory, History of organic/polymer electronic memory devices, Classification of electronic memory devices, types of organic memory devices (organic molecules, polymeric materials, organic-inorganic hybrid materials).\nDisplay Systems: Photoactive and electroactive materials, Nanomaterials and organic materials used in optoelectronic devices. Liquid crystals (LC's) - Introduction, classification, properties and application in Liquid Crystal Displays (LCD's). Properties and application of Organic Light Emitting Diodes (OLED's) and Quantum Light Emitting Diodes (QLED's), Light emitting electrochemical cells.\nSelf-learning: Properties and functions of Silicon (Si), Germanium (Ge), Copper (Cu), Aluminium (Al), and Brominated flame retardants in computers."
+    },
+    {
+     "n": 3,
+     "title": "Corrosion and Electrode System",
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Corrosion Chemistry: Introduction, electrochemical theory of corrosion, types of corrosion - differential metal and differential aeration. Corrosion control - galvanization, anodization and sacrificial anode method. Corrosion Penetration Rate (CPR) - Introduction and numerical problem.\nElectrode System: Introduction, types of electrodes. Ion selective electrode - definition, construction, working and applications of glass electrode. Determination of pH using glass electrode. Reference electrode - Introduction, calomel electrode - construction, working and applications of calomel electrode. Concentration cell - Definition, construction and Numerical problems.\nAnalytical Techniques: Introduction, principle and instrumentation of Conductometry; its application in the estimation of weak acid. Potentiometry; its application in the estimation of iron.\nSelf-learning: IR and UV-Visible spectroscopy."
+    },
+    {
+     "n": 4,
+     "title": "Polymers and Green Fuels",
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Polymers: Introduction, Molecular weight - Number average, weight average and numerical problems. Preparation, properties, and commercial applications of kevlar. Conducting polymers - synthesis and conducting mechanism of polyacetylene and commercial applications.\nGreen Fuels: Introduction, construction and working of solar photovoltaic cell, advantages, and disadvantages. Generation of energy (green hydrogen) by electrolysis of water and its advantages.\nSelf-learning: Regenerative fuel cells."
+    },
+    {
+     "n": 5,
+     "title": "E-Waste Management",
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "E-Waste: Introduction, sources of e-waste, Composition, Characteristics, and Need of e-waste management. Toxic materials used in manufacturing electronic and electrical products, health hazards due to exposure to e-waste. Recycling and Recovery: Different approaches of recycling (separation, thermal treatments, hydrometallurgical extraction, pyrometallurgical methods, direct recycling). Extraction of gold from E-waste. Role of stakeholders in environmental management of e-waste (producers, consumers, recyclers, and statutory bodies).\nSelf-learning: Impact of heavy metals on environment and human health."
+    }
+   ],
+   "outcomes": [
+    "Identify the terms processes involved in scientific and engineering applications",
+    "Explain the phenomena of chemistry to describe the methods of engineering processes",
+    "Solve the problems in chemistry that are pertinent in engineering applications",
+    "Apply the basic concepts of chemistry to explain the chemical properties and processes",
+    "Analyze properties and multidisciplinary processes associated with chemical substances in multidisciplinary situations"
+   ],
+   "practical": null,
+   "textbooks": [
+    "Wiley Engineering Chemistry, Wiley India Pvt. Ltd. New Delhi, 2013 - 2nd Edition.",
+    "Engineering Chemistry, Satyaprakash & Manisha Agrawal, Khanna Book Publishing, Delhi",
+    "A Text Book of Engg. Chemistry, Shashi Chawla, Dhanpat Rai & Co. (P) Ltd.",
+    "Essentials of Physical Chemistry, Bahl & Tuli, S. Chand Publishing",
+    "Applied Chemistry, Sunita Rattan, Kataria",
+    "Engineering Chemistry, Baskar, Wiley",
+    "Engineering Chemistry - I, D. Grour Krishana, Vikas Publishing",
+    "A Text Book of Engineering Chemistry, SS Dara & Dr. SS Umare, S Chand & Company Ltd., 12th Edition, 2011.",
+    "A Text Book of Engineering Chemistry, R.V. Gadag and Nityananda Shetty, I.K. International Publishing house, 2nd Edition, 2016.",
+    "Text Book of Polymer Science, F.W. Billmeyer, John Wiley & Sons, 4th Edition, 1999.",
+    "Nanotechnology A Chemical Approach to Nanomaterials, G.A. Ozin & A.C. Arsenault, RSC Publishing, 2005.",
+    "Corrosion Engineering, M.G. Fontana, N.D. Greene, McGraw Hill Publications, New York, 3rd Edition, 1996."
+   ],
+   "references": [],
+   "flags": [
+    "transcribed-from-page-images: proof-read against the official PDF"
+   ],
+   "sourceFile": "BCHES102.pdf",
+   "titleSource": "scheme-document",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BCHES102.pdf",
+   "textQuality": "transcribed",
+   "labPrograms": [
+    "A1. Chemical structure drawing using software: ChemDraw or ACD/ChemSketch",
+    "A2. Determination of strength of an acid in Pb-acid battery",
+    "A3. Synthesis of Iron-oxide Nanoparticles",
+    "A4. Electrolysis of water",
+    "B1. Conductometric estimation of acid mixture",
+    "B2. Potentiometric estimation of FAS using K2Cr2O7",
+    "B3. Determination of pKa of vinegar using pH sensor (Glass electrode)",
+    "B4. Determination of rate of corrosion of mild steel by weight loss method",
+    "B5. Estimation of total hardness of water by EDTA method",
+    "C1. Estimation of Copper present in electroplating effluent by optical sensor (colorimetry)",
+    "C2. Determination of Viscosity coefficient of lubricant (Ostwald's viscometer)",
+    "C3. Estimation of iron in TMT bar by diphenyl amine/external indicator method",
+    "C4. Estimation of Sodium present in soil/effluent sample using flame photometry",
+    "C5. Determination of Chemical Oxygen Demand (COD) of industrial waste water sample",
+    "D1. Evaluation of acid content in beverages by using pH sensors and simulation",
+    "D2. Construction of photovoltaic cell",
+    "D3. Design an experiment to identify the presence of proteins in given sample",
+    "D4. Searching suitable PDB file and target for molecular docking"
+   ],
+   "labGroups": {
+    "A": "Demonstration (any two) offline/virtual",
+    "B": "Exercise (compulsorily any 4 to be conducted)",
+    "C": "Structured Enquiry (compulsorily any 4 to be conducted)",
+    "D": "Open Ended Experiments (any two)"
+   },
+   "transcriptionNote": "Hand-transcribed from the page images of the official PDF (BCHES102.pdf, pages 1-4), because that PDF's text layer has no spaces between words. Transcribed by an AI reading the page images; a human should proof-read it against the PDF before students rely on it."
+  },
+  "BENGK106": {
+   "code": "BENGK106",
+   "altCodes": [],
+   "title": "Communicative English",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 1,
+   "ltps": {
+    "L": 1,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "01",
+   "type": "Theory",
+   "objectives": [
+    "The course Communicative English (22ENG16) will enable the students,",
+    "To know about Fundamentals of Communicative English and Communication Skills in general.",
+    "To train to identify the nuances of phonetics, intonation and enhance pronunciation skills for better Communication skills.",
+    "To impart basic English grammar and essentials of important language skills.",
+    "To enhance with English vocabulary and language proficiency for better communication skills.",
+    "To learn about Techniques of Information Transfer through presentation."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction to Communicative English : Communicative English, Fundamentals of Communicative English, Process of\nCommunication, Barriers to Effective Communicative English, Different styles and levels in Communicative English.\nInterpersonal and Intrapersonal Communication Skills."
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction to Phonetics : Phonetic Transcription, English Pronunciation, Pronunciation Guidelines to consonants and\nvowels, Sounds Mispronounced, Silent and Non silent Letters, Syllables and Structure. Word Accent, Stress Shift and\nIntonation, Spelling Rules and Words often Misspelt. Common Errors in Pronunciation."
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Basic English Communicative Grammar and Vocabulary PART - I :Grammar: Basic English Grammar and\nParts of Speech, Articles and Preposition. Question Tags, One Word Substitutes, Strong and Weak forms of words,\nIntroduction to Vocabulary, All Types of Vocabulary – Exercises on it."
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Basic English Communicative Grammar and Vocabulary PART - II:Words formation - Prefixes and Suffixes,\nContractions and Abbreviations. Word Pairs (Minimal Pairs) – Exercises, Tense and Types of tenses, The Sequence of\nTenses (Rules in use of Tenses) and Exercises on it."
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Communication Skills for Employment :Information Transfer:Oral Presentation and its Practice. Difference between\nExtempore/Public Speaking, Communication Guidelines. Mother Tongue Influence (MTI), Various Techniques for\nNeutralization of Mother Tongue Influence. Reading and Listening Comprehensions – Exercises."
+    }
+   ],
+   "outcomes": [
+    "Understand and apply the Fundamentals of Communication Skills in their communication skills.",
+    "Identify the nuances of phonetics, intonation and enhance pronunciation skills.",
+    "To impart basic English grammar and essentials of language skills as per present requirement.",
+    "Understand and use all types of English vocabulary and language proficiency.",
+    "Adopt the Techniques of Information Transfer through presentation."
+   ],
+   "practical": null,
+   "textbooks": [
+    "Communication Skills by Sanjay Kumar & Pushp Lata, Oxford University Press India Pvt Ltd - 2019.",
+    "A Textbook of English Language Communication Skills, (ISBN-978-81-955465-2-7), Published by Infinite Learning Solutions, Bengaluru - 2022."
+   ],
+   "references": [
+    "Technical Communication by Gajendra Singh Chauhan and Et al, (ISBN-978-93-5350-050-4), Cengage learning India Pvt Limited [Latest Revised Edition] - 2019.",
+    "English for Engineers by N.P.Sudharshana and C.Savitha, Cambridge University Press – 2018.",
+    "English Language Communication Skills – Lab Manual cum Workbook, Cengage learning India Pvt Limited [Latest Revised Edition] – (ISBN-978-93-86668-45-5), 2019.",
+    "A Course in Technical English – D Praveen Sam, KN Shoba, Cambridge University Press – 2020.",
+    "Practical English Usage by Michael Swan, Oxford University Press – 2016."
+   ],
+   "flags": [],
+   "sourceFile": "BENGK106.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BENGK106.pdf",
+   "textQuality": "ok"
+  },
+  "BESCK104A": {
+   "code": "BESCK104A",
+   "altCodes": [
+    "204"
+   ],
+   "title": "Introduction to Civil Engineering",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 2,
+    "T": 2,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "To make students learn the scope of various specializations of civil engineering.",
+    "To make students learn the concepts of sustainable infrastructure",
+    "To develop students’ ability to analyse the problems involving forces, moments with their applications.",
+    "To develop the student’s ability to find out the center of gravity and moment of inertia and their applications.",
+    "To make the students learn about kinematics"
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": "(10)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Civil Engineering Disciplines and Building Science\nIntroduction to Civil Engineering: Surveying, StructuralEngineering, Geotechnical Engineering,\nHydraulics & Water Resources, TransportationEngineering, Environmental Engineering,\nConstruction planning &Project management.\nBasic Materials of Construction: Bricks, Cement & mortars, Plain, Reinforced &Pre-stressed\nConcrete, Structural steel, Construction Chemicals.\nStructural elements of a building: foundation, plinth, lintel, chejja, Masonry wall, column, beam,\nslab and staircase"
+    },
+    {
+     "n": 2,
+     "title": "(10)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Societal and Global Impact of Infrastructure\nInfrastructure:Introduction to sustainable development goals, Smart city concept, clean city concept,\n\nSafe city concept\nEnvironment: Water Supply and Sanitary systems, urban air pollution management, Solid waste\nmanagement, identification of Landfill sites, urban flood control\nBuilt-environment: Energy efficient buildings, recycling, Temperature andSound control in\nbuildings, Security systems; Smart buildings."
+    },
+    {
+     "n": 3,
+     "title": "(10)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Analysis of force systems: Concept of idealization, system of forces, principles of superposition\nand transmissibility, Resolution and composition of forces, Law of Parallelogram of forces,\nResultant of concurrent and non-concurrent coplanar force systems,moment of forces, couple,\nVarignon’s theorem, free body diagram, equations of equilibrium, equilibrium of concurrent and\nnon-concurrent coplanar force systems"
+    },
+    {
+     "n": 4,
+     "title": "(10)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Centroid:Importance of centroid and centre of gravity, methods of determining the centroid,\nlocating the centroid of plane laminae from first principles, centroid of built-up sections. Numerical\nexamples"
+    },
+    {
+     "n": 5,
+     "title": "(10)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Moment of inertia:Importance of Moment of Inertia, method of determining the second moment of\narea (moment of inertia) of plane sections from first principles, parallel axis theorem and\nperpendicular axis theorem, section modulus, radius of gyration, moment of inertia of built-up\nsections, Numerical Examples."
+    }
+   ],
+   "outcomes": [
+    "Understand the various disciplines of civil engineering",
+    "Understand the infrastructure requirement for sustainable development",
+    "Compute the resultant and equilibrium of force systems.",
+    "Locate the centroid of plane and built-up sections",
+    "Compute the moment of inertia of plane and built-up sections."
+   ],
+   "practical": null,
+   "textbooks": [
+    "Bansal R. K., Rakesh Ranjan Beohar and Ahmad Ali Khan, Basic Civil Engineering and Engineering Mechanics, 2015,Laxmi Publications.",
+    "Kolhapure B K, Elements of Civil Engineering and Engineering Mechanics, 2014, EBPB"
+   ],
+   "references": [
+    "Beer F.P. and Johnston E. R., Mechanics for Engineers, Statics and Dynamics, 1987, McGraw Hill.",
+    "Irving H. Shames, Engineering Mechanics, 2019, Prentice-Hall.",
+    "Hibbler R. C., Engineering Mechanics: Principles of Statics and Dynamics, 2017, Pearson Press.",
+    "Timoshenko S, Young D. H., Rao J. V., Engineering Mechanics, 5th Edition, 2017, Pearson Press.",
+    "Bhavikatti S S, Engineering Mechanics, 2019, New Age International",
+    "Reddy Vijaykumar K and Suresh Kumar K, Engineering Mechanics, 2011, BS publication"
+   ],
+   "flags": [],
+   "sourceFile": "BESCK104A.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BESCK104A.pdf",
+   "textQuality": "ok"
+  },
+  "BESCK104B": {
+   "code": "BESCK104B",
+   "altCodes": [],
+   "title": "Introduction to Electrical Engineering",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 3,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "To explain the laws used in the analysis of DC and AC circuits.",
+    "To explain the behavior of circuit elements in single-phase circuits.",
+    "To explain the construction and operation of transformers, DC generators and motors and induction motors.",
+    "To introduce concepts of circuit protecting devices and earthing.",
+    "To explain electric power generation, transmission and distribution, electricity billing, equipment and personal safety measures."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction:Conventional and non-conventional energy resources; General structure of electrical\npower systems using single line diagram approach.\nPower Generation: Hydel, Nuclear, Solar & wind power generation (Block Diagram approach).\nDC Circuits:\nOhm’s Law and its limitations. KCL & KVL, series, parallel, series-parallel circuits.\nSimple Numerical."
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "A.C. Fundamentals:\nEquation of AC Voltage and current, waveform, time period, frequency, amplitude, phase, phase\ndifference, average value, RMS value, form factor, peak factor. (only definitions)\nVoltage and current relationship with phasor diagrams in R, L, and C circuits. Concept of Impedance.\nAnalysis of R-L, R-C, R-L-C Series circuits.Active power, reactive power and apparent power.\nConcept of power factor. (Simple Numerical).\nThree Phase Circuits:\nGeneration of Three phase AC quantity, advantages and limitations; star and delta connection,\nrelationship between line and phase quantities (excluding proof)"
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "DC Machines:\nDC Generator: Principle of operation, constructional details, induced emf expression, types of\ngenerators.Relation between induced emf and terminal voltage.Simple numerical.\nDC Motor: Principle of operation, back emf and its significance. Torque equation, types of motors,\ncharacteristics and speed control (armature & field)of DC motors(series & shunt only). Applications\nof DC motors. Simple numerical."
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Transformers: Necessity of transformer, principle of operation, Types and construction of single-\nphase transformers, EMF equation, losses, variation of losses with respect to load. Efficiency and\nsimple numerical.\nThree-phase induction Motors: Concept of rotating magnetic field, Principle of operation,\nconstructional features of motor, types – squirrel cage and wound rotor. Slip and its significance\nsimple numerical."
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Domestic Wiring: Requirements, Types of wiring: casing, capping.Two way and three way control\nof load.\nElectricity Bill: Power rating of household appliances including air conditioners, PCs, laptops,\nprinters, etc. Definition of “unit” used for consumption of electrical energy, two-part electricity tariff,\ncalculation of electricity bill for domestic consumers.\nEquipment Safety measures: Working principle of Fuse and Miniature circuit breaker (MCB),\nmerits and demerits.\nPersonal safety measures: Electric Shock, Earthing and its types, Safety Precautions to avoid shock."
+    }
+   ],
+   "outcomes": [
+    "Understand the concepts of various energy sources and Electric circuits.",
+    "Apply the basic Electrical laws to solve circuits.",
+    "Discuss the construction and operation of various Electrical Machines.",
+    "Identify suitable Electrical machine for practical implementation.",
+    "Explain the concepts of electric power transmission and distribution, electricity billing, circuit protective devices and personal safety measures."
+   ],
+   "practical": null,
+   "textbooks": [
+    "Basic Electrical Engineering by D C Kulshreshtha, Tata McGraw Hill, First Edition 2019.",
+    "A text book of Electrical Technology by B.L. Theraja, S Chand and Company, reprint edition 2014."
+   ],
+   "references": [
+    "Basic Electrical Engineering, D. P. Kothari and I. J. Nagrath, Tata McGraw Hill 4th edition, 2019.",
+    "Principles of Electrical Engineering & Electronics by V. K. Mehta, Rohit Mehta, S. Chand and Company Publications, 2nd edition, 2015.",
+    "Fundamentals of Electrical Engineering by Rajendra Prasad, PHI, 3rd edition, 2014."
+   ],
+   "flags": [],
+   "sourceFile": "BESCK104B.pdf",
+   "titleSource": "scheme-document",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BESCK104B.pdf",
+   "textQuality": "ok"
+  },
+  "BESCK104C": {
+   "code": "BESCK104C",
+   "altCodes": [
+    "204C"
+   ],
+   "title": "Introduction to Electronics Communication",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 3,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "To prepare students with fundamental knowledge/ overview in the field of",
+    "Electronics and Communication Engineering.",
+    "To equip students with a basic foundation in electronic engineeringrequired for comprehending the operation and application of electroniccircuits, logic design, embedded systems, and communication systems.",
+    "Professionalism & Learning Environment: To inculcate in first-year engineering students an ethical and professional attitude by providing an academic environment inclusive of effective communication, teamwork, ability to relate engineering issues to a broader social context, and life-long learning needed for a successful professional career."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Power Supplies –Block diagram, Half-wave rectifier, Full-waverectifiers and filters, Voltage\nregulators, Output resistanceand voltage regulation, Voltage multipliers.\nAmplifiers – Types of amplifiers, Gain, Input and output resistance, Frequency response, Bandwidth,\nPhase shift, Negativefeedback, multi-stage amplifiers (Text 1)"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Oscillators – Barkhausen criterion, sinusoidal and non-sinusoidal oscillators, Ladder network\noscillator, Wein bridge oscillator, Multivibrators, Single-stage astable oscillator, Crystal controlled\noscillators (Only Concepts, working, and waveforms. No mathematical derivations)\nOperational amplifiers -Operational amplifier parameters, Operational amplifier characteristics,\nOperational amplifier configurations, Operational amplifier circuits.\nText 1)"
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Boolean Algebra and Logic Circuits: Binary numbers, Number Base Conversion, octal & Hexa\nDecimal Numbers, Complements, Basic definitions, Axiomatic Definition of Boolean Algebra, Basic\nTheorems and Properties of Boolean Algebra, Boolean Functions, Canonical and Standard Forms,\nOther Logic Operations, Digital Logic Gates (Text 2: 1.2, 1.3, 1.4, 1.5,2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7)\nCombinational logic: Introduction, Design procedure, Adders- Half adder, Full adder (Text 2:4.1,\n4.2, 4.3)"
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Embedded Systems – Definition, Embedded systems vs general computing systems, Classification\nof Embedded Systems, Major application areas of Embedded Systems, Elements of an Embedded\nSystem, Core of the Embedded System, Microprocessor vs Microcontroller, RISC vs CISC\nSensors and Interfacing – Instrumentation and control systems, Transducers, Sensors, Actuators,\nLED, 7-Segment LED Display. (Text 3)"
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Analog Communication Schemes – Modern communication system scheme, Information source,\nandinput transducer, Transmitter, Channel or Medium – Hardwired and Soft wired, Noise, Receiver,\nMultiplexing, Types of communication systems.Types of modulation (only concepts) – AM , FM,\nConcept of Radio wave propagation (Ground, space, sky)\nDigital Modulation Schemes: Advantages of digital communication over analog communication,\nASK, FSK, PSK, Radio signal transmission Multiple access techniques. ( Text 4)"
+    }
+   ],
+   "outcomes": [],
+   "practical": null,
+   "textbooks": [
+    "Mike Tooley, ‘Electronic Circuits, Fundamentals & Applications’,4thEdition, Elsevier, 2015. DOI https://doi.org/10.4324/9781315737980. eBook ISBN9781315737980",
+    "Digital Logic and Computer Design, M. Morris Mano, PHI Learning, 2008 ISBN-978-81-203- 0417-84.",
+    "K V Shibu, ‘Introduction to Embedded Systems’, 2nd Edition, McGraw Hill Education (India), Private Limited, 2016",
+    "S L Kakani and Priyanka Punglia, ‘Communication Systems’, New Age International Publisher,"
+   ],
+   "references": [],
+   "flags": [
+    "no-outcomes"
+   ],
+   "sourceFile": "BESCK104C.pdf",
+   "titleSource": "scheme-document",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BESCK104C.pdf",
+   "textQuality": "ok"
+  },
+  "BESCK104D": {
+   "code": "BESCK104D",
+   "altCodes": [
+    "204D"
+   ],
+   "title": "INTRODUCTION TO MECHANICAL ENGINEERING",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 2,
+    "T": 2,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "To develop basic Knowledge on Mechanical Engineering, Fundamentals and Energy Sources.",
+    "Understand the concept of different types of Machine tool operations and Modern",
+    "Manufacturing Processes like CNC, 3D printing.",
+    "To know the concept of IC engines and Future Mobility vehicles.",
+    "To give exposure in the field of Engineering Materials and Manufacturing Processes",
+    "Technology and its applications",
+    "To acquire a basic understanding role of Mechanical Engineering in the Robotics and",
+    "Automation in industry."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction: Role of Mechanical Engineering in Industries and Society- Emerging Trends and\nTechnologies in different sectors such as Energy, Manufacturing, Automotive, Aerospace, and Marine\nsectors.\nEnergy: Introduction and applications of Energy sources like Fossil fuels, Nuclear fuels, Hydel,\nSolar, wind, and bio-fuels, Environmental issues like Global warming and Ozone depletion"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Machine Tool Operations:\nWorking Principle of lathe, Lathe operations: Turning, facing, knurling. Working principles of\nDrilling Machine, drilling operations: drilling, boring, reaming. Working of Milling Machine, Milling\noperations: plane milling and slot milling.\n(No sketches of machine tools, sketches to be used only for explaining the operations).\nIntroduction to Advanced Manufacturing Systems: Introduction, components of CNC, advantages\nand applications of CNC, 3D printing."
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction to IC Engines: Components and Working Principles, 4-Strokes Petrol and Diesel Engines,\nApplication of IC Engines.\nInsight into Future Mobility; Electric and Hybrid Vehicles, Components of Electric and Hybrid\nVehicles. Advantages and disadvantages of EVs and Hybrid vehicles."
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Engineering Materials: Types and applications of Ferrous & Nonferrous Metals, silica,\nceramics, glass, graphite, diamond and polymer. Shape Memory Alloys.\nJoining Processes: Soldering, Brazing and Welding, Definitions, classification of welding\nprocess, Arc welding, Gas welding and types of flames."
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction to Mechatronics and Robotics: open-loop and closed-loop mechatronic systems.\nClassification based on robotics configuration: polar cylindrical, Cartesian coordinate and spherical.\nApplication, Advantages and disadvantages.\nAutomation in industry: Definition, types – Fixed, programmable and flexible automation, basic elements\nwith block diagrams, advantages.\nIntroduction to IOT: Definition and Characteristics, Physical design, protocols, Logical design of IoT,\nFunctional blocks, and communication models."
+    }
+   ],
+   "outcomes": [
+    "Explain the concepts of Role of Mechanical Engineering and Energy sources.",
+    "Describe the Machine Tool Operations and advanced Manufacturing process.",
+    "Explain the Working Principle of IC engines and EV vehicles.",
+    "Discuss the Properties of Common Engineering Materials and various Metal Joining Processes.",
+    "Explain the Concepts of Mechatronics, Robotics and Automation in IoT"
+   ],
+   "practical": null,
+   "textbooks": [
+    "Elements of Mechanical Engineering, K R Gopala Krishna, Subhash Publications, 2008",
+    "An Introduction to Mechanical Engineering, Jonathan Wickert and Kemper Lewis, Third Edition, 2012"
+   ],
+   "references": [
+    "Elements of Workshop Technology (Vol. 1 and 2), Hazra Choudhry and Nirzar Roy, Media Promoters and Publishers Pvt. Ltd., 2010.",
+    "Manufacturing Technology- Foundry, Forming and Welding, P.N.Rao Tata McGraw Hill 3rdEd., 2003.",
+    "Internal Combustion Engines, V. Ganesan, Tata McGraw Hill Education; 4th edition, 2017",
+    "Robotics, Appu Kuttan KK K. International Pvt Ltd, volume 1",
+    "Dr SRN Reddy, Rachit Thukral and Manasi Mishra, “ Introduction to Internet of Things: A Practical Approach”, ETI Labs",
+    "Raj kamal, “ Internet of Things: Architecture and Design”, McGraw hill."
+   ],
+   "flags": [],
+   "sourceFile": "BESCK104D.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BESCK104D.pdf",
+   "textQuality": "ok"
+  },
+  "BESCK104E": {
+   "code": "BESCK104E",
+   "altCodes": [
+    "204E"
+   ],
+   "title": "Introduction to C Programming",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 2,
+    "T": 0,
+    "P": 2,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Integrated",
+   "objectives": [
+    "CLO 1. Elucidate the basic architecture and functionalities of a Computer",
+    "CLO 2. Apply programming constructs of C language to solve the real-world problems",
+    "CLO 3.Explore user-defined data structures like arrays, structures and pointers in implementing solutions to problems",
+    "CLO 4. Design and Develop Solutions to problems using modular programming constructs such as functions and procedures"
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 6,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction to C: Introduction to computers, input and output devices, designing efficient programs.\nIntroduction to C, Structure of C program, Files used in a C program, Compilers, Compiling and executing C\nprograms, variables, constants, Input/output statements in C,"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 6,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Operators in C, Type conversion and typecasting.\n\nDecision control and Looping statements: Introduction to decision control, Conditional branching statements,\niterative statements, nested loops, break and continue statements, goto statement."
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 6,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Functions: Introduction using functions, Function definition, function declaration, function call, return statement,\npassing parameters to functions, scope of variables, storage classes, recursive functions.\nArrays: Declaration of arrays, accessing the elements of an array, storing values in arrays, Operations on arrays,\n\nPassing arrays to functions,"
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 6,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Two dimensional arrays, operations on two-dimensional arrays, two-dimensional arrays to functions, multidimensional\narrays.\nApplications of arrays and introduction to strings:Applications of arrays, case study with sorting techinques.\nIntroduction to strings: Reading strings, writing strings, summary of functions used to read and write characters.\nSuppressing input using a Scanset."
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 6,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Strings: String taxonomy, operations on strings, Miscellaneous string and character functions, arrays of strings.\nPointers: Understanding the Computers Memory,Introduction to Pointers, Declaring Pointer Variables\nStructures: Introduction to structures"
+    }
+   ],
+   "outcomes": [
+    "Elucidate the basic architecture and functionalities of a computer and also recognize the hardware parts.",
+    "Apply programming constructs of C language to solve the real world problem",
+    "Explore user-defined data structures like arrays in implementing solutions to problems like searching and sorting",
+    "Explore user-defined data structures like structures, unions and pointers in implementing solutions",
+    "Design and Develop Solutions to problems using modular programming constructs using functions"
+   ],
+   "practical": "practical component).\n\nPassing standard:\n\nThe minimum marks to be secured in CIE to appear for SEE shall be 12 (40% of maximum marks-30) in\nthe theory component and 08 (40% of maximum marks -20) in the practical component. The laboratory\ncomponent of the IPCC shall be for CIE only. However, in SEE, the questions from the laboratory\ncomponent shall be included. The maximum of 04/05 questions to be set from the practical component of\nIPCC, the total marks of all questions should not be more than 30 marks.\nSEE will be conducted for 100 marks and students shall secure 35% of the maximum marks to qualify for\nthe SEE. Marks secured will be scaled down to 50.",
+   "textbooks": [
+    "Computer fundamentals and programming in c, “Reema Thareja”, Oxford University, Second edition, 2017."
+   ],
+   "references": [
+    "E. Balaguruswamy, Programming in ANSI C, 7th Edition, Tata McGraw-Hill.",
+    "Brian W. Kernighan and Dennis M. Ritchie, The ‘C’ Programming Language, Prentice Hall of India."
+   ],
+   "flags": [],
+   "sourceFile": "BESCK104E.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BESCK104E.pdf",
+   "textQuality": "ok"
+  },
+  "BETCK105A": {
+   "code": "BETCK105A",
+   "altCodes": [
+    "205A"
+   ],
+   "title": "Smart Materials and systems",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 3,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "To develop the students ability to learn emerging materials.",
+    "To make students to learn prefabricated building components",
+    "To understand the sensors deployed in smart buildings",
+    "To learn building information modelling for building design",
+    "To learn the concepts of 3-D printing"
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Emerging Materials\nHoney comb structure (Carbon composites), Nano-materials, engineered polymers, emerging\nsustainable by products (Fly ash and GGBS) and construction chemicals"
+    },
+    {
+     "n": 2,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Prefabricated/ Manufactured building components\nDefinition, types of prefabricated/ manufactured building components and infrastructure, modular\ncoordination, standardization, materials, systems, production, transportation and installation."
+    },
+    {
+     "n": 3,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Smart Materials\nDefinition, Principles of Piezo-electricity, materials (Polymers and Ceramics), sensors (Piezo-electric\nsensor, strain gauge, shear sensor, in-plane and out of plane sensor, accelerometer), smart composites"
+    },
+    {
+     "n": 4,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "BIM and IBMS\nBIM: Definition, Necessity, advantages, BIM in building design, infrastructure design and construction\nIBMS – Definition, Necessity, advantages, Types of IBMS"
+    },
+    {
+     "n": 5,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "3-D Printing\nImportance, Historic development, advantages, common terminologies, classification, Process chain, 3\n– D modelling, Data conversion and transmission, checking and preparation, Building, Post processing,\nApplications"
+    }
+   ],
+   "outcomes": [
+    "Make use emerging materials for construction",
+    "Decide the proper prefabricated building component",
+    "Use smart materials and methods in building construction",
+    "Implement BIM in building design",
+    "Prepare 3-D modelling and manufacture building component"
+   ],
+   "practical": null,
+   "textbooks": [
+    "Donald R. Askeland and Pradeep P. Fulay, Essentials of Materials Science and Engineering, 2009, Cengage Laerning."
+   ],
+   "references": [],
+   "flags": [],
+   "sourceFile": "BETCK105A.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BETCK105A.pdf",
+   "textQuality": "ok"
+  },
+  "BETCK105B": {
+   "code": "BETCK105B",
+   "altCodes": [
+    "205B"
+   ],
+   "title": "GREEN BUILDINGS",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 3,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "This course will enable students to:",
+    "Understand the Definition, Concept & Objectives of the terms cost effective construction and green building",
+    "Apply cost effective techniques in construction",
+    "Apply cost effective Technologies and Methods in Construction",
+    "Understand the Problems due to Global Warming",
+    "State the Concept of Green Building",
+    "Understand Green Buildings"
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction to the concept of cost effective construction -Uses of different types of materials\nand their availability -Stone and Laterite blocks- Burned Bricks- Concrete Blocks- Stabilized Mud\nBlocks- LimePoszolana Cement- Gypsum Board- Light Weight Beams- Fiber Reinforced Cement\nComponents- Fiber Reinforced Polymer Composite- Bamboo- Availability of different materials-\nRecycling of building materials – Brick- Concrete- Steel- Plastics - Environmental issues related to\nquarrying of building materials."
+    },
+    {
+     "n": 2,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Environment friendly and cost effective Building Technologies - Different substitute for wall\nconstruction Flemish Bond - Rat Trap Bond – Arches – Panels - Cavity Wall - Ferro Cement and\nFerro Concrete constructions – different pre cast members using these materials - Wall and Roof\nPanels – Beams – columns - Door and Window frames - Water tanks - Septic Tanks - Alternate\nroofing systems - Filler Slab - Composite Beam and Panel Roof -Pre-engineered and ready to use\nbuilding elements - wood products - steel and plastic - Contributions of agencies - Costford -\nNirmithi Kendra - Habitat"
+    },
+    {
+     "n": 3,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Global Warming – Definition - Causes and Effects - Contribution of Buildings towards Global\nWarming - Carbon Footprint – Global Efforts to reduce carbon Emissions Green Buildings –\nDefinition - Features- Necessity – Environmental benefit - Economical benefits - Health and Social\nbenefits - Major Energy efficient areas for buildings – Embodied Energy in MaterialsGreen\nMaterials - Comparison of Initial cost of Green V/s Conventional Building - Life cycle cost of\nBuildings."
+    },
+    {
+     "n": 4,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Green Building rating Systems- BREEAM – LEED - GREEN STAR -GRIHA ( Green Rating for\nIntegrated Habitat Assessment) for new buildings – Purpose - Key highlights - Point System with\nDifferential weight age. Green Design – Definition - Principles of sustainable development in\nBuilding Design - Characteristics of Sustainable Buildings – Sustainably managed Materials -\nIntegrated Lifecycle design of Materials and Structures (Concepts only)"
+    },
+    {
+     "n": 5,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Utility of Solar Energy in Buildings\nUtility of Solar energy in buildings concepts of Solar Passive Cooling and Heating of Buildings. Low\nEnergy Cooling. Case studies of Solar Passive Cooled and Heated Buildings.\nGreen Composites for Buildings\nConcepts of Green Composites. Water Utilisation in Buildings, Low Energy Approaches to Water\nManagement. Management of Solid Wastes. Management of Sullage Water and Sewage. Urban\nEnvironment and Green Buildings. Green Cover and Built Environment."
+    }
+   ],
+   "outcomes": [
+    "Select different building materials for construction",
+    "Apply effective environmental friendly building technology",
+    "Analyze global warming due to different materials in construction",
+    "Analyse buildings for green rating",
+    "Use alternate source of energy and effective use water"
+   ],
+   "practical": null,
+   "textbooks": [
+    "HarharaIyer G, Green Building Fundamentals, Notion Press",
+    "Dr. Adv. HarshulSavla, Green Building: Principles & Practices"
+   ],
+   "references": [],
+   "flags": [],
+   "sourceFile": "BETCK105B.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BETCK105B.pdf",
+   "textQuality": "ok"
+  },
+  "BETCK105C": {
+   "code": "BETCK105C",
+   "altCodes": [
+    "205C"
+   ],
+   "title": "Introduction to Nano Technology",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": null,
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "To provide a comprehensive overview of synthesis and characterization of nanoparticles, nanocomposites and hierarchical materials with nanoscale features.",
+    "To provide the engineering students with necessary background for understanding various nanomaterials characterization techniques",
+    "To develop an understanding of the basis of the choice of material for device applications",
+    "To give an insight into complete systems where nanotechnology can be used to improve our everyday life"
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 7,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction to Nanomaterials\nNanotechnology, Frontier of future-an overview, Length Scales, Variation of physical properties from bulk to thin\nfilms to nanomaterials, Confinement of electron in 0D, 1D, 2D and 3D systems, Surface to Volume Ratio,\nSynthesis of Nanomaterials: Bottom-Up approach: Chemical Routes for Synthesis of nanomaterials-Sol-gel,\nPrecipitation, Solution Combustion synthesis, Hydrothermal, SILAR, Chemical Bath Deposition. Top-Down\napproach- Ball milling technique, Sputtering, Laser Ablation"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 7,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "BoS in NT (ETC in 1st and 2nd Sem)\nCharacterization of Nanomaterials\nBasic principles and instrumentations of Electron Microscopy –Transmission Electron Microscope, Scanning\nElectron Microscope, Scanning Probes- Scanning Tunneling microscope, Atomic Force Microscope –different\nimaging modes, comparison of SEM and TEM, AFM and STM, AFM and SEM.\nBasic principles of working of X-ray diffraction, derivation of Debye-Scherrer equation, numericals on Debye\nScherrer equation, Optical Spectroscopy- Instrumentation and application of IR, UV/VIS (Band gap\nmeasurement)"
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 7,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Carbon Based Materials\nIntroduction, Synthesis, Properties (electrical, Electronic and Mechanical), and Applications of\nGraphene, SWCNT, MWCNT, Fullerenes and other Carbon Materials: Carbon nanocomposites,\nnanofibres, nanodiscs, nanodiamonds."
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 7,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Nanotechnology in Energy storage and conversion\nSolar cells: First generation, Second generation and third generation solar cells: Construction and working of Dye\nsensitized and Quantum dot sensitized solar cells.\nBatteries: Nanotechnology in Lithium ion battery- working, Requirements of anodic and cathodic materials,\nclassification based on ion storage mechanisms, limitations of graphite anodes, Advances in Cathodic materials,\nAnodic materials, Separators\nFuel Cells:Introduction, construction, working of fuel cells and nanotechnology in hydrogen storage and proton\nexchange membranes\nSelf study for lifelong learning:\nSuper capacitors: Introduction, construction and working of supercapacitor"
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 7,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Applications of Nanotechnology\nNanotech Applications and Recent Breakthroughs: Introduction, Significant Impact of Nanotechnology and\nNanomaterial, Medicine and Healthcare Applications, Biological and Biochemical Applications (Nano\nbiotechnology), Electronic Applications (Nano electronics), Computing Applications (Nano computers), Chemical\nApplications (Nano chemistry), Optical Applications (Nano photonics), Agriculture and Food Applications, Recent\nMajor Breakthroughs in Nanotechnology.\nSelf study for lifelong learning:\nNano coatings (Photocatalysts) and super hydrophobic coatings (Lotus effect)"
+    }
+   ],
+   "outcomes": [
+    "Demonstrate the synthesis of nanoparticles by various techniques. [L2]",
+    "Explain working of basic instruments used in characterization of nanoparticles. [L2]",
+    "Discuss the application of nanotechnology to mechanical and civil domains [L2]",
+    "Classify the nanomaterials based on the dimensions. [L3]",
+    "Assess the suitability of nanomaterials for various device applications. [L4] BoS in NT (ETC in 1st and 2nd Sem)"
+   ],
+   "practical": null,
+   "textbooks": [
+    "Nano Materials – A.K. Bandyopadhyay/ New Age Publishers",
+    "Nanocrystals: Synthesis, Properties and Applications – C.N.R. Rao, P. John Thomas and G. U. Kulkarni, Springer Series in Materials Science",
+    "Nano Essentials- T. Pradeep/TMH",
+    "Peter J. F. Harris, Carbon nanotube science: synthesis, properties, and applications. Cambridge University Press, 2011",
+    "M.A. Shah, K.A. Shah, “Nanotechnology: The Science of Small”, Wiley India, ISBN 13: 9788126538683"
+   ],
+   "references": [
+    "Introduction to Nanotechnology, C. P. Poole and F. J. Owens, Wiley, 2003",
+    "Understanding Nanotechnology, Scientific American 2002",
+    "Nanotechnology, M. Ratner and D. Ratner, Prentice Hall 2003",
+    "Nanotechnology, M. Wildon, K. Kannagara, G. Smith, M. Simmons and B. Raguse, CRC Press Boca Raton 2002",
+    "Recent reviews on Li-ion batteries, solar cells and fuel cells"
+   ],
+   "flags": [],
+   "sourceFile": "BETCK105C.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BETCK105C.pdf",
+   "textQuality": "ok"
+  },
+  "BETCK105D": {
+   "code": "BETCK105D",
+   "headerCode": "BETC105D",
+   "altCodes": [
+    "205D"
+   ],
+   "title": "Introduction to Sustainable Engineering",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": null,
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "To familiarize the students to the area of sustainability and concepts of sustainability engineering",
+    "To enable students with an understanding of principles and frame work of sustainable engineering",
+    "To provide students with an understanding of Life Cycle Assessment tool in sustainable engineering",
+    "To provide students with understanding of integration of sustainability with design."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Sustainable Development and Role of Engineers: Introduction, Why and What is Sustainable\nDevelopment, THE SDFs, Paris Agreement and Role of Engineering, Sustainable Development and the\nEngineering Profession, Key attributes of the Graduate Engineering\nSustainable Engineering Concepts: Key concepts – Factor 4 and Factor 10: Goals of sustainability,\nSystem Thinking, Life Cycle Thinking and Circular Economy"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Sustainable Engineering and Concepts, Principles and Frame Work: Green Economy and Low\nCarbon Economy, Eco Efficiency, Triple bottom Line, Guiding principles of sustainable engineering,\nFrameworks for sustainable Engineering.\nTools for sustainability Assessment: Environmental Management System, Environmental Auditing,\nCleaner Production Assessment, Environmental Impact Assessment, Strategic Environmental\nAssessment Life Cycle Management"
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Fundamentals of Life Cycle Assessment\nWhy and What is LCA, LCA Goal and Scope, Life cycle inventory, Life Cycle Impact Assessment,\nInterpretation and presentation of Results, Iterative Nature of LCA, Methodological Choices, LCI\nDatabases and LCA Softwares, Strength and Limitations of LCA."
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Environmental Life Cycle Costing, Social Life Cycle Assessment, and Life Cycle Sustainability\nAssessment: Introduction, Environmental Life Cycle Costing, Social Life Cycle Assessment, Life Cycle\nSustainability, LCA Applications in Engineering: Environmental Product Declarations and Product\nCategory Rules, Carbon and Water Foot Printing, Energy systems, Buildings and the Built Environment,\nChemical and Chemical Production Food and Agriculture\nIntroduction to Environmental Economics: Introduction – What Is Environmental Economics?,\nValuing the Environment, Market-based Incentives (or Economic Instruments) for Sustainability,\nCommand-and-Control versus Economic Instruments, A Simple Model of Pollution Control"
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Integrating Sustainability in Engineering Design: Problems Solving in Engineering, conventional to\nSustainable Engineering Design Process, Design for Life Guidelines and Strategies, Measuring\nSustainability, Sustainable Design through sustainable procurement criteria, Case studies on sustainable\nEngineering Design Process – Sustainable Process Design, Sustainable Production Design Sustainable\nproduct design in Electronic Engineering,"
+    }
+   ],
+   "outcomes": [
+    "Elucidate the basics of sustainable development, sustainable engineering and its role in engineering",
+    "Application of Sustainable Engineering Concepts and Principles in Engineering",
+    "Apply the Principle, and methodology of Life Cycle Assessment Tool to engineering systems",
+    "Understand integration methods of sustainability to Engineering Design CO5"
+   ],
+   "practical": null,
+   "textbooks": [
+    "Introduction to Sustainability for Engineers, ToolseeramRamjeawon, CRC Press, 1stEdn., 2020",
+    "Sustainability Engineering: Concepts, Design and Case studies, Prentice Hall, 1stEdn, 2015",
+    "System Analysis for sustainable Engineering: Theory and applications, Ni bin Chang, McGraw Hill Publications, 1stEdn., 2010",
+    "Engineering for Sustainable development: Delivery a sustainable development goals, UNESCO, International Centre for Engineering Education, France, 1stEdn., 2021",
+    "Introduction to Sustainable Engineering, Rag. R.L. and Ramesh Lakshmi Dinachandran, PHI Learning Pvt. Ltd., 2ndEdn, 2016"
+   ],
+   "references": [],
+   "flags": [],
+   "sourceFile": "BETCK105D.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BETCK105D.pdf",
+   "textQuality": "ok"
+  },
+  "BETCK105E": {
+   "code": "BETCK105E",
+   "altCodes": [
+    "205E"
+   ],
+   "title": "Renewable Energy Sources",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 3,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "To understand energy scenario, energy sources and theirutilization.",
+    "To explore society’s present needs and future energy demands.",
+    "To Study the principles of renewable energy conversionsystems.",
+    "To exposed to energy conservation methods."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction: Principles of renewable energy; energy and sustainable development, fundamentals and social\nimplications. worldwide renewable energy availability, renewable energy availability in India, brief descriptions on\nsolar energy, wind energy, tidal energy, wave energy, ocean thermal energy, biomass energy, geothermal energy, oil\nshale. Introduction to Internet of energy (IOE)."
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Solar Energy:Fundamentals; Solar Radiation; Estimation of solar radiation on horizontal and inclined surfaces; Solar\nradiation Measurements- Pyrheliometers, Pyrometer, Sunshine Recorder.Solar Thermal systems: Flat plate collector;\nSolar distillation; Solar pond electric power plant.\nSolar electric power generation- Principle of Solar cell, Photovoltaic system for electric power generation, advantages,\nDisadvantages and applications of solar photovoltaic system."
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Wind Energy: Properties of wind, availability of wind energy in India, wind velocity and power from wind; major\nproblems associated with wind power, Basic components of wind energy conversion system (WECS); Classification of\nWECS- Horizontal axis- single, double and muliblade system. Vertical axis- Savonius and darrieus types.\nBiomass Energy: Introduction; Photosynthesis Process; Biofuels; Biomass Resources; Biomass conversion\ntechnologies-fixed dome; Urban waste to energy conversion; Biomass gasification (Downdraft) ."
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Tidal Power: Tides and waves as energy suppliers and their mechanics; fundamental characteristics of tidal power,\nharnessing tidal energy, advantages and limitations.\nOcean Thermal Energy Conversion: Principle of working, OTEC power stations in the world, problems associated\nwith OTEC."
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Green Energy: Introduction, Fuel cells: Classification of fuel cells – H2; Operating principles,\nZeroenergyConcepts.Benefits of hydrogen energy, hydrogen production technologies (electrolysis method only),\nhydrogen energy storage, applications of hydrogen energy, problem associated with hydrogen energy."
+    }
+   ],
+   "outcomes": [
+    "Describe the environmental aspects of renewable energy resources. In Comparison with various conventional energy systems, their prospects and limitations.",
+    "Describe the use of solar energy and the various components used in the energy production with respect to applications like-heating, cooling, desalination, power generation.",
+    "Understand the conversion principles of wind and tidal energy",
+    "Understand the concept of biomass energy resources and green energy.",
+    "Acquire the basic knowledge of ocean thermal energy conversion and hydrogen energy."
+   ],
+   "practical": null,
+   "textbooks": [],
+   "references": [],
+   "flags": [
+    "no-textbooks"
+   ],
+   "sourceFile": "BETCK105E.pdf",
+   "titleSource": "scheme-document",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BETCK105E.pdf",
+   "textQuality": "ok"
+  },
+  "BETCK105F": {
+   "code": "BETCK105F",
+   "altCodes": [
+    "205F"
+   ],
+   "title": "Waste Management",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 3,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "3",
+   "type": "Theory",
+   "objectives": [
+    "To learn broader understandings on various aspects of solid waste management practiced in industries.",
+    "To learn recovery of products from solid waste to compost and biogas, incineration and energy recovery, hazardous waste management and treatment, and integrated waste management."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "INTRODUCTION TO SOLID WASTE MANAGEMENT:\nClassification of solid wastes (source and type based), solid waste management (SWM), elements of SWM,\nESSWM (environmentally sound solid waste management) and EST (environmentally sound technologies),\nfactors affecting SWM, Indian scenario, progress in MSW (municipal solid waste) management in India.Indian\nand global scenario of e-waste,"
+    },
+    {
+     "n": 2,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "WASTE GENERATION ASPECTS:\nWaste stream assessment (WSA), waste generation and composition, waste characteristics (physical and\nchemical), health and environmental effects (public health and environmental), comparative assessment of waste\ngeneration and composition of developing and developed nations, a case study results from an Indian city,\nhandouts on solid waste compositions. E-waste generation."
+    },
+    {
+     "n": 3,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "COLLECTION, STORAGE, TRANSPORT AND DISPOSAL OF WASTES:\nWaste Collection, Storage and Transport: Collection components, storage-containers/collection vehicles,\ncollection operation, transfer station, waste collection system design, record keeping, control, inventory and\nmonitoring, implementing collection and transfer system, a case study. Waste Disposal: key issues in waste\ndisposal, disposal options and selection criteria, sanitary landfill, landfill gas emission, leachate formation,\nenvironmental effects of landfill, landfill operation issues, a case study."
+    },
+    {
+     "n": 4,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "WASTE PROCESSING TECHNIQUES & SOURCE REDUCTION, PRODUCT RECOVERY & RECYCLING:\nPurpose of processing, mechanical volume and size reduction, component separation, drying and dewatering.\nSource Reduction, Product Recovery and Recycling: basics, purpose, implementation monitoring and evaluation of\nsource reduction, significance of recycling, planning of a recycling programme, recycling programme elements,\ncommonly recycled materials and processes, a case study."
+    },
+    {
+     "n": 5,
+     "title": "(08)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "HAZARDOUS WASTE MANAGEMENT AND TREATMENT:\nIdentification and classification of hazardous waste, hazardous waste treatment, pollution prevention and waste\nminimization, hazardous wastes management in India. E-waste recycling."
+    }
+   ],
+   "outcomes": [
+    "Apply the basics of solid waste management towards sustainable development",
+    "Apply technologies to process waste and dispose the same.",
+    "Design working models to convert waste to energy",
+    "Identify and classify hazardous waste and manage the hazard"
+   ],
+   "practical": null,
+   "textbooks": [
+    "Tchobaanoglous, G., Theisen, H., and Samuel A Vigil, Integrated Solid Waste Management, McGraw-Hill Publishers, 1993.",
+    "Bilitewski B., Hard He G., Marek K., Weissbach A., and Boeddicker H., Waste Management, Springer, 1994."
+   ],
+   "references": [
+    "White, F. R., Franke P. R.,, & Hindle M., Integrated solid waste management: a life cycle inventory. McDougall,P. John Wiley & Sons. 2001",
+    "Nicholas, P., & Cheremisinoff, P. D., Handbook of solid waste management and waste minimization technologies, Imprint of Elsevier Science. 2005"
+   ],
+   "flags": [],
+   "sourceFile": "BETCK105F.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BETCK105F.pdf",
+   "textQuality": "ok"
+  },
+  "BETCK105G": {
+   "code": "BETCK105G",
+   "altCodes": [
+    "205G"
+   ],
+   "title": "EMERGING APPLICATIONS OF BIOSENSORS",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 3,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "3",
+   "type": "Theory",
+   "objectives": [
+    "To learn the Fundamentals of biosensors.",
+    "To acquaint the student with design and construction of biosensors.",
+    "To expose the students to recent advances in application of biosensors in health, environment, agriculture and food industry."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": "(8)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "INTRODUCTION TO BIOSENSORS\nIntroduction to biosensor, General components of biosensor, Biomolecules in biosensors such as enzyme, DNA,\nantigen antibody, protein, Classification of biosensors based on principle: amperometric, potentiometric\nbiosensors, optical, acoustic, piezoelectric, and calorimetric biosensors, scope of biosensors and its limitations."
+    },
+    {
+     "n": 2,
+     "title": "(8)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "BASIC DESIGN AND TRANSDUCER\nDesign Considerations: calibration, dynamic Range, signal to noise, sensitivity, selectivity, Interference recognition.\nTransduction membrane protein sensors: ion channels, Types of Transducer, Optical;Fiber Optic, ECL, Surface\nPlasmon Resonance, Electro chemical; FET, Impedance, Piezoelectric;Cantileaver,"
+    },
+    {
+     "n": 3,
+     "title": "(8)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "APPLICATIONS OF BIOSENSORS IN HEALTH AND ENVIRONMENT\nBiosensors and diabetes management, Microfabricated biosensors and point-of-care diagnosticssystems,\nNoninvasive biosensors in clinical analysis; Surface plasmon resonance and evanescent wave biosensors, Biosensor\nin cancer and HIV early diagnosis."
+    },
+    {
+     "n": 4,
+     "title": "(8)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "APPLICATIONS OF BIOSENSORS IN FOOD AND AGRICULTURE INDUSTRY\nDetection of product content, allergic components, pathogens, pesticide residues. Monitoring of raw material\nconversions. Detection of crop diseases, pathogens in plants, Detection of soil nutrients, pesticide and its residual\ndetection."
+    },
+    {
+     "n": 5,
+     "title": "(8)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "APPLICATIONS OF NANOMATERIALS IN BIOSENSORS\nNano Materials in biosensors; Carbon based Nano Material, Metal oxide and nano particle, Quantumdots, Role of\nnano material in Signal Amplifications, Detection and Transducer Fabrication"
+    }
+   ],
+   "outcomes": [
+    "Classify types of biosensors based on principle",
+    "Able to differentiate different types of transducers based on theirphysicochemical characteristics",
+    "Apply bio sensing techniques in health, environment, agriculture and food industry.",
+    "Use biomaterial and nanomaterials in biosensors for signal amplification, Detection and Transducer Fabrication"
+   ],
+   "practical": null,
+   "textbooks": [
+    "Jeong-Yeol Yoon,Introduction to Biosensors, Springer-Verlag New York Ed. 2016",
+    "Mohammed Zourob,Recognition Receptors in Biosens; Publisher: Springer-Verlag New York Ed. 2010"
+   ],
+   "references": [
+    "Zvi Liron,Novel Approaches in Biosensors and Rapid Diagnostic Assays; Publisher: Springer US Ed..2001",
+    "Pierre R. C, and Loïc J.B,Biosensor Principles and Applications, , CRC Press, 2019"
+   ],
+   "flags": [],
+   "sourceFile": "BETCK105G.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BETCK105G.pdf",
+   "textQuality": "ok"
+  },
+  "BETCK105H": {
+   "code": "BETCK105H",
+   "altCodes": [
+    "205H"
+   ],
+   "title": "Introduction to Internet of Things (IOT)",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": null,
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "Understand about the fundamentals of Internet of Things and its building blocks along with their characteristics.",
+    "Understand the recent application domains of IoT in everyday life.",
+    "Gain insights about the current trends of Associated IOT technologoes and IOT Anlaytics."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Basics of Networking: Introduction, Network Types, Layered network models\n\nEmergence of IoT: Introduction, Evolution of IoT, Enabling IoT and the Complex Interdependence of\nTechnologies, IoT Networking Components"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "IoT Sensing and Actuation: Introduction, Sensors, Sensor Characteristics, Sensorial Deviations, Sensing\nTypes, Sensing Considerations, Actuators, Actuator Types, Actuator Characteristics."
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": ".\n\nIoT Processing Topologies and Types: Data Format, Importance of Processing in IoT, Processing Topologies,\nIoT Device Design and Selection Considerations, Processing Offloading."
+    },
+    {
+     "n": 4,
+     "title": "( 8 ours of pedagogy)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "ASSOCIATED IOT TECHNOLOGIES\nCloud Computing: Introduction, Virtualization, Cloud Models, Service-Level Agreement in Cloud Computing,\nCloud Implementation, Sensor-Cloud: Sensors-as-a-Service.\n\nIOT CASE STUDIES\nAgricultural IoT – Introduction and Case Studies"
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "IOT CASE STUDIES AND FUTURE TRENDS\nVehicular IoT – Introduction\nHealthcare IoT – Introduction, Case Studies\nIoT Analytics – Introduction"
+    }
+   ],
+   "outcomes": [
+    "Describe the evolution of IoT, IoT networking components, and addressing strategies in IoT.",
+    "Classify various sensing devices and actuator types.",
+    "Demonstrate the processing in IoT.",
+    "Explain Associated IOT Technologoes",
+    "Illustrate architecture of IOT Applications ."
+   ],
+   "practical": null,
+   "textbooks": [
+    "Sudip Misra, Anandarup Mukherjee, Arijit Roy, “Introduction to IoT”, Cambridge University Press 2021. Reference:",
+    "S. Misra, C. Roy, and A. Mukherjee, 2020. Introduction to Industrial Internet of Things and Industry 4.0. CRC Press.",
+    "Vijay Madisetti and Arshdeep Bahga, “Internet of Things (A Hands-on-Approach)”,1st Edition, VPT, 2014.",
+    "Francis daCosta, “Rethinking the Internet of Things: A Scalable Approach to Connecting Everything”, 1st Edition, Apress Publications, 2013."
+   ],
+   "references": [],
+   "flags": [],
+   "sourceFile": "BETCK105H.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BETCK105H.pdf",
+   "textQuality": "ok"
+  },
+  "BETCK105I": {
+   "code": "BETCK105I",
+   "altCodes": [
+    "205I"
+   ],
+   "title": "Introduction to Cyber Security",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": null,
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "To familiarize cybercrime terminologies and perspectives",
+    "To understand Cyber Offenses and Botnets",
+    "To gain knowledge on tools and methods used in cybercrimes",
+    "To understand phishing and computer forensics"
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction to Cybercrime:\n\nCybercrime: Definition and Origins of the Word, Cybercrime and Information Security, Who are\nCybercriminals? Classifications of Cybercrimes, An Indian Perspective, Hacking and Indian\nLaws., Global Perspectives"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Cyber Offenses:\n\nHow Criminals Plan Them:Introduction, How criminals plan the attacks, Social Engineering, Cyber Stalking,\nCybercaafe & cybercrimes.\n\nBotnets: The fuel for cybercrime, Attack Vector."
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Tools and Methods used in Cybercrime: Introduction, Proxy Servers, Anonymizers, Phishing,\nPassword Cracking, Key Loggers and Spyways, Virus and Worms, Trozen Horses and Backdoors,\nSteganography, DoS and DDOS Attackes, Attacks on Wireless networks."
+    },
+    {
+     "n": 4,
+     "title": "( 8 ours of pedagogy)",
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Phishing and Identity Theft: Introduction, methods of phishing, phishing,phising techniques, spear phishing,\ntypes of phishing scams, phishing toolkits and spy phishing, counter measures, Identity Theft"
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Understnading Computer Forensics: Introdcution, Historical Background of Cyberforensics, Digital Foresics\nScience, Need for Computer Foresics, Cyber Forensics and Digital Evidence, Digital Forensic Life cycle, Chain of\nCustody Concepts, network forensics."
+    }
+   ],
+   "outcomes": [
+    "Explain the cybercrime terminologies",
+    "Describe Cyber offenses and Botnets",
+    "Illustrate Tools and Methods used on Cybercrime",
+    "Explain Phishing and Identity Theft",
+    "Justify the need of computer forensics"
+   ],
+   "practical": null,
+   "textbooks": [
+    "Sunit Belapure and Nina Godbole, “Cyber Security: Understanding Cyber Crimes, Computer Forensics And Legal Perspectives”, Wiley India Pvt Ltd, ISBN: 978-81- 265-21791, 2011, First Edition (Reprinted 2018)"
+   ],
+   "references": [],
+   "flags": [],
+   "sourceFile": "BETCK105l.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BETCK105l.pdf",
+   "textQuality": "ok"
+  },
+  "BICOK107": {
+   "code": "BICOK107",
+   "headerCode": "BICOK07",
+   "altCodes": [],
+   "title": "Indian Constitution",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 1,
+   "ltps": {
+    "L": 1,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "01",
+   "type": "Theory",
+   "objectives": [
+    "The course INDIAN CONSTITUTION (22ICO17 / 27) will enable the students,",
+    "To know about the basic structure of Indian Constitution.",
+    "To know the Fundamental Rights (FR’s), DPSP’s and Fundamental Duties (FD’s) of our constitution.",
+    "To know about our Union Government, political structure & codes, procedures.",
+    "To know the State Executive & Elections system of India.",
+    "To learn the Amendments and Emergency Provisions, other important provisions given by the constitution."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Indian Constitution: Necessity of the Constitution, Societies before and after the Constitution adoption. Introduction to the\nIndian constitution, Making of the Constitution, Role of the Constituent Assembly."
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Salient features of India Constitution. Preamble of Indian Constitution & Key concepts of the Preamble. Fundamental\nRights (FR’s) and its Restriction and limitations in different Complex Situations. building."
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Directive Principles of State Policy (DPSP’s) and its present relevance in Indian society. Fundamental Duties\nand its Scope and significance in Nation, Union Executive : Parliamentary System, Union Executive – President, Prime\nMinister, Union Cabinet."
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Parliament - LS and RS, Parliamentary Committees, Important Parliamentary Terminologies. Judicial System of India,\nSupreme Court of India and other Courts, Judicial Reviews and Judicial Activism."
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "State Executive and Governer, CM, State Cabinet, Legislature - VS & VP, Election Commission, Elections & Electoral\nProcess. Amendment to Constitution, and Important Constitutional Amendments till today. Emergency Provisions."
+    }
+   ],
+   "outcomes": [
+    "Analyse the basic structure of Indian Constitution.",
+    "Remember their Fundamental Rights, DPSP’s and Fundamental Duties (FD’s) of our constitution.",
+    "know about our Union Government, political structure & codes, procedures.",
+    "Understand our State Executive & Elections system of India.",
+    "Remember the Amendments and Emergency Provisions, other important provisions given by the constitution."
+   ],
+   "practical": null,
+   "textbooks": [
+    "“Constitution of India” (for Competitive Exams) - Published by Naidhruva Edutech Learning Solutions, Bengaluru. – 2022.",
+    "“Introduction to the Constitution of India”, (Students Edition.) by Durga Das Basu (DD Basu): Prentice –Hall, 2008."
+   ],
+   "references": [
+    "“Constitution of India, Professional Ethics and Human Rights” by Shubham Singles, Charles E. Haries, and et al: published by Cengage Learning India, Latest Edition – 2019.",
+    "“The Constitution of India” by Merunandan K B: published by Merugu Publication, Second Edition, Bengaluru.",
+    "“Samvidhana Odu” - for Students & Youths by Justice HN Nagamohan Dhas, Sahayana, kerekon.",
+    "M.Govindarajan, S.Natarajan, V.S.Senthilkumar, “Engineering Ethics”, Prentice –Hall, 2004."
+   ],
+   "flags": [],
+   "sourceFile": "BICOK107.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BICOK107.pdf",
+   "textQuality": "ok"
+  },
+  "BIDTK158": {
+   "code": "BIDTK158",
+   "altCodes": [
+    "258"
+   ],
+   "title": "Innovation and Design Thinking",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 1,
+   "ltps": {
+    "L": 1,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "01",
+   "type": null,
+   "objectives": [
+    "To explain the concept of design thinking for product and service development",
+    "To explain the fundamental concept of innovation and design thinking",
+    "To discuss the methods of implementing design thinking in the real world."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "PROCESS OF DESIGN\nUnderstanding Design thinking\nShared model in team-based design – Theory and practice in Design thinking – Explore presentation\nsigners across globe – MVP or Prototyping\nTeaching-     Introduction about the design thinking: Chalk and Talk method\nLearning      Theory and practice through presentation\nProcess       MVP and Prototyping through live examples and videos"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Tools for Design Thinking\nReal-Time design interaction capture and analysis – Enabling efficient collaboration in digital space\n– Empathy for design – Collaboration in distributed Design\n\nTeaching-        Case studies on design thinking for real-time interaction and analysis\nLearning\n\n1/3\n\nProcess         Simulation exercises for collaborated enabled design thinking\nLive examples on the success of collaborated design thinking"
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Design Thinking in IT\nDesign Thinking to Business Process modelling – Agile in Virtual collaboration environment – Scenario\nbased Prototyping\nTeaching-     Case studies on design thinking and business acceptance of the design\nLearning      Simulation on the role of virtual eco-system for collaborated prototyping\nProcess"
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "DT For strategic innovations\nGrowth – Story telling representation – Strategic Foresight - Change – Sense Making - Maintenance\nRelevance – Value redefinition - Extreme Competition – experience design - Standardization –\nHumanization - Creative Culture – Rapid prototyping, Strategy and Organization – Business Model\ndesign.\nTeaching-     Business model examples of successful designs\nLearning      Presentation by the students on the success of design\nProcess       Live project on design thinking in a group of 4 students"
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": null,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Design thinking workshop\nDesign Thinking Work shop Empathize, Design, Ideate, Prototype and Test\nTeaching- 8 hours design thinking workshop from the expect and then presentation by the students\nLearning     on the learning from the workshop\nProcess"
+    }
+   ],
+   "outcomes": [
+    "Appreciate various design process procedure K2 Generate and develop design ideas through different",
+    "K2 technique Identify the significance of reverse Engineering toUnderstand",
+    "K2 products",
+    "Draw technical drawing for design ideas K3 2/3"
+   ],
+   "practical": null,
+   "textbooks": [
+    "John.R.Karsnitz, Stephen O’Brien and John P. Hutchinson, “Engineering Design”,Cengage learning (International edition) Second Edition, 2013.",
+    "Roger Martin, \"The Design of Business: Why Design Thinking is the Next Competitive Advantage\", Harvard Business Press , 2009.",
+    "Hasso Plattner, Christoph Meinel and Larry Leifer (eds), \"Design Thinking: Understand – Improve – Apply\", Springer, 2011",
+    "Idris Mootee, \"Design Thinking for Strategic Innovation: What They Can't Teach You at Business or Design School\", John Wiley & Sons 2013. References: 3/3",
+    "Yousef Haik and Tamer M.Shahin, “Engineering Design Process”, CengageLearning, Second Edition, 2011.",
+    "Book - Solving Problems with Design Thinking - Ten Stories of What Works (Columbia Business School Publishing) Hardcover – 20 Sep 2013 by Jeanne Liedtka (Author), Andrew King (Author), Kevin Bennett (Author)."
+   ],
+   "references": [],
+   "flags": [],
+   "sourceFile": "BIDTK108.pdf",
+   "titleSource": "scheme-document",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BIDTK108.pdf",
+   "textQuality": "ok"
+  },
+  "BKBKK107": {
+   "code": "BKBKK107",
+   "altCodes": [],
+   "title": "Balake Kannada",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 1,
+   "ltps": {
+    "L": 1,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "01",
+   "type": "Theory",
+   "objectives": [],
+   "modules": [],
+   "outcomes": [],
+   "practical": null,
+   "textbooks": [],
+   "references": [],
+   "flags": [
+    "objectives-overrun-truncated",
+    "no-textbooks",
+    "kannada-font-glyphs-lost: language course, not extracted"
+   ],
+   "sourceFile": "BKBKK107.pdf",
+   "titleSource": "scheme-document",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BKBKK107.pdf",
+   "textQuality": "unreadable"
+  },
+  "BKSKK107": {
+   "code": "BKSKK107",
+   "headerCode": "22KSK17",
+   "altCodes": [],
+   "title": "Samskrutika Kannada",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 1,
+   "ltps": {
+    "L": 1,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "01",
+   "type": "Theory",
+   "objectives": [],
+   "modules": [],
+   "outcomes": [],
+   "practical": null,
+   "textbooks": [],
+   "references": [],
+   "flags": [
+    "objectives-overrun-truncated",
+    "modules=0",
+    "no-textbooks",
+    "kannada-font-glyphs-lost: language course, not extracted"
+   ],
+   "sourceFile": "BKSKK107.pdf",
+   "titleSource": "scheme-document",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BKSKK107.pdf",
+   "textQuality": "unreadable"
+  },
+  "BMATS101": {
+   "code": "BMATS101",
+   "altCodes": [],
+   "title": "Mathematics-I for Computer Science and Engineering stream",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 4,
+   "ltps": {
+    "L": 2,
+    "T": 2,
+    "P": 2,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Integrated",
+   "objectives": [
+    "The goal of the courseMathematics-I for Computer Science and Engineering",
+    "stream(22MATS11) is to",
+    "Familiarize the importance of calculus associated with one variable and multivariable for computer science and engineering.",
+    "AnalyzeComputer science and engineering problems by applying Ordinary Differential",
+    "Equations.",
+    "Apply the knowledge of modular arithmetic to computer algorithms.",
+    "Develop the knowledge of Linear Algebra to solve the system of equations."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": "Calculus",
+     "hours": 8,
+     "rbt": "L1, L2 and L3",
+     "pedagogy": null,
+     "text": "Introduction to polar coordinates and curvature relating to Computer Science and\nEngineering.\nPolar coordinates, Polar curves, angle between the radius vector and the tangent, angle between two\ncurves. Pedal equations. Curvature and Radius of curvature - Cartesian, Parametric, Polar and Pedal\nforms. Problems.\n\nSelf-study: Center and circle of curvature, evolutes and involutes.\nApplications: Computer graphics, Image processing."
+    },
+    {
+     "n": 2,
+     "title": "Series Expansion and Multivariable Calculus",
+     "hours": 8,
+     "rbt": "L1, L2 and L3",
+     "pedagogy": null,
+     "text": "Introduction of series expansion and partial differentiation in Computer Science &\nEngineering applications.\nTaylor’s and Maclaurin’s series expansion for one variable (Statement only) – problems.\nIndeterminate forms - L’Hospital’s rule-Problems.\nPartial differentiation, total derivative - differentiation of composite functions. Jacobian and\nproblems. Maxima and minima for a function of two variables. Problems.\n\nSelf-study: Euler’s theorem and problems. Method of Lagrange’s undetermined multipliers with\nsingle constraint.\nApplications: Series expansion in computer programming, Computing errors and approximations."
+    },
+    {
+     "n": 3,
+     "title": "Ordinary Differential Equations (ODEs) of First Order",
+     "hours": 8,
+     "rbt": "L1, L2 and L3",
+     "pedagogy": null,
+     "text": "Introduction to first-order ordinary differential equations pertaining to the applications for\nComputer Science & Engineering.\nLinear and Bernoulli’s differential equations. Exact and reducible to exact differential equations -\n1 𝜕𝑀     𝜕𝑁       1 𝜕𝑁     𝜕𝑀\nIntegrating factors on 𝑁 ( 𝜕𝑦 − 𝜕𝑥 ) 𝑎𝑛𝑑 𝑀 ( 𝜕𝑥 − 𝜕𝑦 ). Orthogonal trajectories, L-R & C-R circuits.\nProblems.\nNon-linear differential equations: Introduction to general and singular solutions, Solvable for p\nonly, Clairaut’s equations,reducible to Clairaut’s equations. Problems.\n\nSelf-Study: Applications of ODEs, Solvable for x and y.\n\nApplications of ordinary differential equations: Rate of Growth or Decay, Conduction of heat."
+    },
+    {
+     "n": 4,
+     "title": "Modular Arithmetic",
+     "hours": 8,
+     "rbt": "L1, L2 and L3",
+     "pedagogy": null,
+     "text": "Introduction of modular arithmetic and its applications in Computer Science and Engineering.\nIntroduction to Congruences, Linear Congruences, The Remainder theorem, Solving Polynomials,\nLinear Diophantine Equation, System of Linear Congruences, Euler’s Theorem, Wilson Theorem and\nFermat’s little theorem. Applications of Congruences-RSA algorithm.\n\nSelf-Study: Divisibility, GCD, Properties of Prime Numbers, Fundamental theorem of Arithmetic.\nApplications: Cryptography, encoding and decoding, RSA applications in public key encryption."
+    },
+    {
+     "n": 5,
+     "title": "Linear Algebra",
+     "hours": 8,
+     "rbt": "L1, L2 and L3",
+     "pedagogy": null,
+     "text": "Introduction of linear algebra related to Computer Science &Engineering.\nElementary row transformationofa matrix, Rank of a matrix. Consistency and Solution of system of\nlinear equations - Gauss-elimination method, Gauss-Jordan method and approximate solution by\nGauss-Seidel method. Eigenvalues and Eigenvectors, Rayleigh’s power method to find the\ndominant Eigenvalue and Eigenvector.\n\nSelf-Study: Solution of system of equations by Gauss-Jacobi iterative method. Inverse of a square\nmatrix by Cayley- Hamilton theorem.\nApplications: Boolean matrix, Network Analysis, Markov Analysis, Critical point of a network\nsystem. Optimum solution.\n\n\nList of Laboratory experiments (2 hours/week per batch/ batch strength 15)\n10 lab sessions + 1 repetition class + 1 Lab Assessment\n1      2D plots for Cartesian and polar curves\n2      Finding angle between polar curves, curvature and radius of curvature of a given curve\n3      Finding partial derivatives and Jacobian\n4      Applications to Maxima and Minima of two variables\n5      Solution of first-order ordinary differential equation and plotting the solution curves\n6      Finding GCD using Euclid’s Algorithm\n7      Solving linear congruences 𝒂𝒙 ≡ 𝒃(𝒎𝒐𝒅 𝒎)\n8      Numerical solution of system of linear equations, test for consistency and graphical\nrepresentation\n9      Solution of system of linear equations using Gauss-Seidel iteration\n10     Compute eigenvalues and eigenvectors and find the largest and smallest eigenvalue by\nRayleigh power method.\nSuggested software: Mathematica/MatLab/Python/Scilab"
+    }
+   ],
+   "outcomes": [
+    "apply the knowledge of calculus to solve problems related to polar curves andlearn the notion of partial differentiation to compute rate of change of multivariate functions",
+    "analyze the solution of linear and nonlinear ordinary differential equations",
+    "get acquainted and to apply modular arithmetic to computer algorithms",
+    "make use of matrix theory for solving the system of linear equations and compute eigenvalues and eigenvectors",
+    "familiarize with modern mathematical tools namely MATHEMATICA/MATLAB/ PYTHON/ SCILAB"
+   ],
+   "practical": null,
+   "textbooks": [
+    "B. S. Grewal: “Higher Engineering Mathematics”, Khanna Publishers, 44thEd., 2021.",
+    "E. Kreyszig: “Advanced Engineering Mathematics”, John Wiley & Sons, 10thEd., 2018.",
+    "David M Burton: “Elementary Number Theory” Mc Graw Hill, 7th Ed.,2017."
+   ],
+   "references": [
+    "V. Ramana: “Higher Engineering Mathematics” McGraw-Hill Education, 11th Ed., 2017",
+    "Srimanta Pal & Subodh C.Bhunia: “Engineering Mathematics” Oxford University Press, 3rd Ed., 2016.",
+    "N.P Bali and Manish Goyal: “A Textbook of Engineering Mathematics” Laxmi Publications, 10th Ed., 2022.",
+    "C. Ray Wylie, Louis C. Barrett: “Advanced Engineering Mathematics” McGraw – Hill Book Co., New York, 6th Ed., 2017.",
+    "Gupta C.B, Sing S.R and Mukesh Kumar: “Engineering Mathematic for Semester I and II”, Mc-Graw Hill Education(India) Pvt. Ltd 2015.",
+    "H. K. Dass and Er. Rajnish Verma: “Higher Engineering Mathematics” S. Chand Publication, 3rd Ed., 2014.",
+    "James Stewart: “Calculus” Cengage Publications, 7thEd., 2019.",
+    "David C Lay: “Linear Algebra and its Applications”, Pearson Publishers, 4th Ed., 2018.",
+    "Gareth Williams: “Linear Algebra with Applications”, Jones Bartlett Publishers Inc., 6th Ed., 2017.",
+    "Gilbert Strang: “Linear Algebra and its Applications”, Cengage Publications, 4th Ed. 2022.",
+    "William Stallings: “Cryptography and Network Security” Pearson Prentice Hall, 6th Ed.,",
+    "Kenneth H Rosen: “Discrete Mathematics and its Applications” McGraw-Hill, 8th Ed.",
+    "Ajay Kumar Chaudhuri: “Introduction to Number Theory”NCBA Publications, 2nd Ed.,",
+    "Thomas Koshy: “Elementary Number Theory with Applications”Harcourt Academic Press, 2nd Ed., 2008."
+   ],
+   "flags": [],
+   "sourceFile": "BMATS101.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BMATS101.pdf",
+   "textQuality": "ok"
+  },
+  "BMATS201": {
+   "code": "BMATS201",
+   "altCodes": [],
+   "title": "Mathematics-II for Computer Science and Engineering stream",
+   "semester": 2,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 4,
+   "ltps": {
+    "L": 2,
+    "T": 2,
+    "P": 2,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Integrated",
+   "objectives": [
+    "The goal of the courseMathematics-II for Computer Science and Engineering",
+    "stream(22MATS21) is to",
+    "Familiarize the importance of Integral calculus and Vector calculus.",
+    "Learn vector spaces and linear transformations.",
+    "Develop the knowledge of numerical methods and apply them to solvetranscendental and differential equations."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": "Integral Calculus",
+     "hours": 8,
+     "rbt": "L1, L2 and L3",
+     "pedagogy": null,
+     "text": "Introduction to Integral Calculus in Computer Science &Engineering.\nMultiple Integrals: Evaluation of double and triple integrals, evaluation of double integrals by\nchange of order of integration, changing into polar coordinates. Applications to find Area and\nVolume by double integral.Problems.\nBeta and Gamma functions: Definitions, properties, relation between Beta and Gamma functions.\nProblems.\n\nSelf-Study: Center of gravity, Duplication formula.\nApplications: Antenna and wave propagation, Calculation of optimum value in various geometries.\nAnalysis of probabilistic models."
+    },
+    {
+     "n": 2,
+     "title": "Vector Calculus",
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction to Vector Calculus in Computer Science & Engineering.\nScalar and vector fields. Gradient, directional derivative, curl and divergence - physical\ninterpretation, solenoidal and irrotational vector fields. Problems.\nCurvilinear coordinates:Scale factors, base vectors, Cylindrical polar coordinates, Spherical polar\ncoordinates, transformation between cartesian and curvilinear systems, orthogonality. Problems.\n\nSelf-Study: Vector integration and Vector line integral.\nApplications: Conservation of laws, Electrostatics, Analysis of streamlines."
+    },
+    {
+     "n": 3,
+     "title": "Vector Space and Linear Transformations",
+     "hours": 8,
+     "rbt": "L1, L2 and L3",
+     "pedagogy": null,
+     "text": "Importance of Vector Space and Linear Transformations in the field of Computer Science &\nEngineering.\nVector spaces: Definition and examples, subspace, linear span, Linearly independent and dependent\nsets, Basis and dimension. Problems.\nLinear transformations: Definition and examples, Algebra of transformations, Matrix of a linear\ntransformation. Change of coordinates, Rank and nullity of a linear operator, rank-nullity theorem.\nInner product spaces and orthogonality. Problems.\n\nSelf-study: Angles and Projections.Rotation, Reflection, Contraction and Expansion.\nApplications: Image processing, AI & ML, Graphs and networks, Computer graphics."
+    },
+    {
+     "n": 4,
+     "title": "Numerical Methods -1",
+     "hours": 8,
+     "rbt": "L1, L2 and L3",
+     "pedagogy": null,
+     "text": "Importance of numerical methods for discrete data in the field of computer science &\nengineering.\nSolution of algebraic and transcendental equations - Regula-Falsi and Newton-Raphson methods\n(only formulae). Problems.\nFinite differences, Interpolation using Newton’s forward and backward difference formulae,\nNewton’s divided difference formula and Lagrange’s interpolation formula (All formulae without\nproof). Problems.\nNumerical integration: Trapezoidal, Simpson's (1/3)rd and (3/8)th rules(without proof). Problems.\n\nSelf-Study: Bisection method, Lagrange’s inverse Interpolation.\nApplications: Estimating the approximate roots, extremum values, Area, volume, and surface area.\nErrors in finite precision."
+    },
+    {
+     "n": 5,
+     "title": "Numerical Methods -2",
+     "hours": 8,
+     "rbt": "L1, L2 and L3",
+     "pedagogy": null,
+     "text": "Introduction to various numerical techniques for handling Computer Science & Engineering\napplications.\nNumerical Solution of Ordinary Differential Equations (ODE’s): Numerical solution of ordinary\ndifferential equations of first order and first degree - Taylor’s series method, Modified Euler’s\nmethod, Runge-Kutta method of fourth order and Milne’s predictor-corrector formula (No\nderivations of formulae). Problems.\n\nSelf-Study: Adam-Bashforth method.\nApplications: Estimating the approximate solutions of ODE.\n\n\nList of Laboratory experiments (2 hours/week per batch/ batch strength 15)\n10 lab sessions + 1 repetition class + 1 Lab Assessment\n1     Program to compute area, surface area, volume and centre of gravity\n2     Evaluation of improper integrals\n3     Finding gradient, divergent, curl and their geometrical interpretation\n4     Computation of basis and dimension for a vector space and Graphical representation of\nlinear transformation\n5     Computing the inner product and orthogonality\n6     Solution of algebraic and transcendental equations by Ramanujan’s, Regula-Falsi and\nNewton-Raphson method\n7     Interpolation/Extrapolation using Newton’s forward and backward difference formula\n8     Computation of area under the curve using Trapezoidal, Simpson’s (1/3)rd and (3/8)th rule\n9     Solution of ODE of first order and first degree by Taylor’s series and Modified Euler’s\nmethod\n10     Solution of ODE of first order and first degree by Runge-Kutta 4th order and Milne’s\npredictor-corrector method\nSuggested software’s: Mathematica/MatLab/Python/Scilab"
+    }
+   ],
+   "outcomes": [
+    "Apply the concept of change of order of integration and variables to evaluate multiple integrals and their usage in computing area and volume.",
+    "Understand the applications of vector calculus refer to solenoidal, and irrotational vectors.Orthogonal curvilinear coordinates.",
+    "Demonstrate the idea of Linear dependence and independence of sets in the vector space, and linear transformation",
+    "Apply the knowledge of numerical methods in analysing the discrete data and solving the physical and engineering problems.",
+    "Get familiarize with modern mathematical tools namely MATHEMATICA/ MATLAB /PYTHON/ SCILAB"
+   ],
+   "practical": null,
+   "textbooks": [
+    "B. S. Grewal: “Higher Engineering Mathematics”, Khanna Publishers, 44thEd., 2021.",
+    "E. Kreyszig: “Advanced Engineering Mathematics”, John Wiley & Sons, 10thEd., 2018."
+   ],
+   "references": [
+    "V. Ramana: “Higher Engineering Mathematics” McGraw-Hill Education, 11th Ed., 2017",
+    "Srimanta Pal & Subodh C.Bhunia: “Engineering Mathematics” Oxford University Press, 3rd Ed., 2016.",
+    "N.P Bali and Manish Goyal: “A Textbook of Engineering Mathematics” Laxmi Publications, 10th Ed., 2022.",
+    "C. Ray Wylie, Louis C. Barrett: “Advanced Engineering Mathematics” McGraw – Hill Book Co., New York, 6th Ed., 2017.",
+    "Gupta C.B, Sing S.R and Mukesh Kumar: “Engineering Mathematic for Semester I and II”, Mc-Graw Hill Education(India) Pvt. Ltd 2015.",
+    "H. K. Dass and Er. Rajnish Verma: “Higher Engineering Mathematics” S. Chand Publication, 3rd Ed., 2014.",
+    "James Stewart: “Calculus” Cengage Publications, 7thEd., 2019.",
+    "David C Lay: “Linear Algebra and its Applications”, Pearson Publishers, 4th Ed., 2018.",
+    "Gareth Williams: “Linear Algebra with applications”, Jones Bartlett Publishers Inc., 6th Ed., 2017.",
+    "Gilbert Strang: “Linear Algebra and its Applications”, Cengage Publications, 4th Ed., 2022."
+   ],
+   "flags": [],
+   "sourceFile": "BMATS201.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BMATS201.pdf",
+   "textQuality": "ok"
+  },
+  "BPHYS102": {
+   "code": "BPHYS102",
+   "altCodes": [
+    "202"
+   ],
+   "title": "Applied Physics for CSE Stream",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 4,
+   "ltps": {
+    "L": 2,
+    "T": 2,
+    "P": 2,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Integrated",
+   "objectives": [
+    "To study the essentials of photonics and its application in computer science.",
+    "To study the principles of quantum mechanics and its application in quantum computing.",
+    "To study the electrical properties of materials",
+    "To study the essentials of physics for computational aspects like design and data analysis."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Laser and Optical Fibers:\nLASER: Characteristic properties of a LASER beam, Interaction of Radiation with Matter, Einstein’s A and B\nCoefficients and Expression for Energy Density (Derivation), Laser Action, Population Inversion, Metastable State,\nRequisites of a laser system, Semiconductor Diode Laser, Applications: Bar code scanner, Laser Printer, Laser\nCooling(Qualitative), Numerical Problems.\nOptical Fiber: Principle and Structure, Propagation of Light, Acceptance angle and Numerical Aperture (NA),\nDerivation of Expression for NA, Modes of Propagation, RI Profile, Classification of Optical Fibers, Attenuation and\nFiber Losses, Applications: Fiber Optic networking, Fiber Optic Communication. Numerical Problems\n\nPre requisite:Properties of light\nSelf-learning: Total Internal Reflection"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Quantum Mechanics:\nde Broglie Hypothesis and Matter Waves, de Broglie wavelength and derivation of expression by analogy, Phase\nVelocity and Group Velocity, Heisenberg’s Uncertainty Principle and its application (Non existence of electron inside\nthe nucleus - Non Relativistic), Principle of Complementarity, Wave Function, Time independent Schrödinger wave\nequation (Derivation), Physical Significance of a wave function and Born Interpretation, Expectation value, Eigen\nfunctions and Eigen Values, Particle inside one dimensional infinite potential well, Quantization of Energy States,\nWaveforms and Probabilities. Numerical Problems.\n\nPre requisite:Wave–Particle dualism\nSelf-learning: de Broglie Hypothesis"
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Quantum Computing:\nPrinciples of Quantum Information & Quantum Computing:\nIntroduction to Quantum Computing, Moore’s law & its end, Differences between Classical & Quantum computing.\nConcept of qubit and its properties. Representation of qubit by Bloch sphere. Single and Two qubits. Extension to N\nqubits.\n\nDirac representation and matrix operations:\nMatrix representation of 0 and 1 States, Identity Operator I, Applying I to |0⟩and |1⟩ states, Pauli Matrices and its\n\noperations on |0⟩and |1⟩states, Explanation of i) Conjugate of a matrix and ii) Transpose of a matrix. Unitary matrix\nU, Examples: Row and Column Matrices and their multiplication (Inner Product), Probability, and Quantum\nSuperposition, normalization rule. Orthogonality, Orthonormality. Numerical Problems\nQuantum Gates:\nSingle Qubit Gates: Quantum Not Gate, Pauli – X, Y and Z Gates, Hadamard Gate, Phase Gate (or S Gate), T Gate\nMultiple Qubit Gates:Controlled gate, CNOT Gate, (Discussion for 4 different input states). Representation of Swap\ngate, Controlled -Z gate, Toffoli gate.\n\nPre requisites: Matrices\nSelf-learning: Moore’s law"
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Electrical Properties of Materials and Applications\nElectrical Conductivity in metals\nResistivity and Mobility, Concept of Phonon, Matheissen’s rule, Failures of Classical Free Electron Theory,\nAssumptions of Quantum Free Electron Theory, Fermi Energy, Density of States, Fermi Factor, Variation of Fermi\nFactor With Temperature and Energy. Numerical Problems.\nSuperconductivity\nIntroduction to Super Conductors, Temperature dependence of resistivity, Meissner’s Effect, Critical Field,\nTemperature dependence of Critical field, Types of Super Conductors, BCS theory (Qualitative), Quantum\nTunnelling, High Temperature superconductivity, Josephson Junctions (Qualitative), DC and RF SQUIDs\n(Qualitative), Applications in Quantum Computing: Charge, Phase and Flux qubits, Numerical Problems.\n\nPre requisites:Basics of Electrical conductivity\nSelf-learning: Resistivity and Mobility"
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Applications of Physics in computing:\nPhysics of Animation:\nTaxonomy of physics based animation methods, Frames, Frames per Second, Size and Scale, Weight and Strength,\nMotion and Timing in Animations, Constant Force and Acceleration, The Odd rule, Odd-rule Scenarios, Motion\nGraphs, Examples of Character Animation: Jumping, Parts of Jump, Jump Magnification, Stop Time, Walking: Strides\nand Steps, Walk Timing. Numerical Problems\nStatistical Physics for Computing: Descriptive statistics and inferential statistics, Poisson distribution and modeling\nthe probability of proton decay, Normal Distributions (Bell Curves), Monte Carlo Method: Determination of Value of\nπ. Numerical Problems.\n\nPre requisites: Motion in one dimension, Probability\nSelf-learning: Frames, Frames per Second"
+    }
+   ],
+   "outcomes": [
+    "Describe the principles of LASERS and Optical fibers and their relevant applications.",
+    "Discuss the basic principles of the Quantum Mechanics and its application in Quantum Computing.",
+    "Summarize the essential properties of superconductors and its applications in qubits.",
+    "Illustrate the application of physics in design and data analysis.",
+    "Practice working in groups to conduct experiments in physics and perform precise and honest measurements."
+   ],
+   "practical": "Laboratory Component:\nAny Ten Experiments have to be completed from the list of experiments\nNote: The experiments have to be classified into\na) Exercise\nb) Demonstration\nc) Structured Inquiry\nd) Open Ended\n\nBased on the convenience classify the following experiments into above categories. Select at least one\nsimulation/spreadsheet activity.\nList of Experiments\n1. Determination of wavelength of LASER using Diffraction Grating.\n2. Determination of acceptance angle and numerical aperture of the given Optical Fiber.\n3. Determination of Magnetic Flux Density at any point along the axis of a circular coil.\n4. Determination of resistivity of a semiconductor by Four Probe Method\n5. Study the I-V Characteristics of the Given Bipolar Junction Transistor.\n6. Determination of dielectric constant of the material of capacitor by Charging and Discharging method.\n7. Study the Characteristics of a Photo-Diode and to determine the power responsivity / Verification of Inverse\nSquare Law of Intensity of Light.\n8. Study the frequency response of Series & Parallel LCR circuits.\n9. Determination of Planck’s Constant using LEDs.\n10. Determination of Fermi Energy of Copper.\n11. Identification of circuit elements in a Black Box and determination of values of the components.\n12. Determination of Energy gap of the given Semiconductor.\n13. Step Interactive Physical Simulations.\n14. Study of motion using spread Sheets\n15. Study of Application of Statistics using spread sheets\n16. PHET Interactive\nSimulations(https://phet.colorado.edu/en/simulations/filter?subjects=physics&type=html,prototype)\n\nCOs and POs Mapping (Individual teacher has to fill up)\nPOs\nCOs\n1        2       3        4         5        6        7        8          9       10     11      12\nCO1       3        2        -       -          -       -        -         -         -        -      -       2\nCO2       3        3        -       -          -       -        -         -         -        -      -       2\nCO3       3        3        -       -          -       -        -         -         -        -      -       2\nCO4       3        2       1        -         1        -        -         -         -        -      -       2\nCO5       3        2       1        -         2        -        -        3          3        -      -       2\nLevel 3- Highly Mapped,      Level 2-Moderately Mapped,         Level 1-Low Mapped,\nNote : The CO-PO mapping values are indicative. The course coordinator can alter the mapping using Competency and\nPerformance Indicators mentioned in the AICTE Exam reforms.",
+   "textbooks": [
+    "Solid State Physics, S O Pillai, New Age International Private Limited, 8 th Edition, 2018.",
+    "Engineering Physics by Gupta and Gour, Dhanpat Rai Publications, 2016 (Reprint).",
+    "A Textbook of Engineering Physics- M.N. Avadhanulu and P.G. Kshirsagar, 10th revised Ed, S. Chand. & Company Ltd, New Delhi.",
+    "Concepts of Modern Physics, Aurthur Beiser, McGrawhill, 6 th Edition, 2009.",
+    "Lasers and Non Linear Optics, B B Loud, New age international, 2011 edition.",
+    "A Textbook of Engineering Physics by M.N. Avadhanulu, P G. Kshirsagar and T V S Arun Murthy, Eleventh edition, S Chand and Company Ltd. New Delhi-110055.",
+    "Quantum Computation and Quantum Information, Michael A. Nielsen & Isaac L. Chuang, Cambridge Universities Press, 2010 Edition.",
+    "Quantum Computing, Vishal Sahani, McGraw Hill Education, 2007 Edition.",
+    "Quantum Computing – A Beginner’s Introduction, Parag K Lala, Indian Edition, Mc GrawHill, Reprint 2020.",
+    "Engineering Physics, S P Basavaraj, 2005 Edition, Subhash Stores.",
+    "Physics for Animators, Michele Bousquet with Alejandro Garcia, CRC Press, Taylor & Francis, 2016.",
+    "Quantum Computation and Logic: How Quantum Computers Have Inspired Logical Investigations,Maria Luisa Dalla Chiara, Roberto Giuntini, Roberto Leporini, Giuseppe Sergioli,TrendsinLogic, Volume 48, Springer.",
+    "Statistical Physics: Berkely Physics Course, Volume 5, F. Reif, McGraw Hill.",
+    "Introduction to Superconductivity, Michael Tinkham, McGraw Hill, INC, II Edition"
+   ],
+   "references": [],
+   "flags": [],
+   "labPrograms": [
+    "Determination of wavelength of LASER using Diffraction Grating.",
+    "Determination of acceptance angle and numerical aperture of the given Optical Fiber.",
+    "Determination of Magnetic Flux Density at any point along the axis of a circular coil.",
+    "Determination of resistivity of a semiconductor by Four Probe Method",
+    "Study the I-V Characteristics of the Given Bipolar Junction Transistor.",
+    "Determination of dielectric constant of the material of capacitor by Charging and Discharging method.",
+    "Study the Characteristics of a Photo-Diode and to determine the power responsivity / Verification of Inverse Square Law of Intensity of Light.",
+    "Study the frequency response of Series & Parallel LCR circuits.",
+    "Determination of Planck’s Constant using LEDs.",
+    "Determination of Fermi Energy of Copper.",
+    "Identification of circuit elements in a Black Box and determination of values of the components.",
+    "Determination of Energy gap of the given Semiconductor.",
+    "Step Interactive Physical Simulations.",
+    "Study of motion using spread Sheets",
+    "Study of Application of Statistics using spread sheets",
+    "PHET Interactive Simulations(https://phet.colorado.edu/en/simulations/filter?subjects=physics&type=html,prototype) COs and POs Mapping (Individual teacher has to fill up) POs COs 1 2 3 4 5 6 7 8 9 10 11 12 CO1 3 2 - - - - - - - - - 2 CO2 3 3 - - - - - - - - - 2 CO3 3 3 - - - - - - - - - 2 CO4 3 2 1 - 1 - - - - - - 2 CO5 3 2 1 - 2 - - 3 3 - - 2 Level 3- Highly Mapped, Level 2-Moderately Mapped, Level 1-Low Mapped, Note : The CO-PO mapping values are indicative. The course coordinator can alter the mapping using Competency and Performance Indicators mentioned in the AICTE Exam reforms."
+   ],
+   "sourceFile": "BPHYS102.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BPHYS102.pdf",
+   "textQuality": "ok"
+  },
+  "BPLCK105A": {
+   "code": "BPLCK105A",
+   "altCodes": [
+    "BPLCK205A"
+   ],
+   "title": "Introduction to Web Programming",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 2,
+    "T": 0,
+    "P": 2,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "To use the syntax and semantics of HTML and XHTML",
+    "To develop different parts of a web page",
+    "To understand how CSS can enhance the design of a webpage.",
+    "To create and apply CSS styling to a webpage",
+    "To get familiarity with the JavaScript language and understand Document Object",
+    "Model handling of Java Script"
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": ""
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": ""
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": ""
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": ""
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": ""
+    }
+   ],
+   "outcomes": [
+    "Explain the historical context and justification for HTML over XHTML",
+    "Develop HTML5 documents and adding various semantic markup tags",
+    "Analyse various attributes, values and types of CSS",
+    "Implement core constructs and event handling mechanisms of JavaScript."
+   ],
+   "practical": "Programming Assignments:\n\n1. Create an XHTML page using tags to accomplish the following:\n(i)    A paragraph containing text “All that glitters is not gold”. Bold face and italicize this text\n(ii)   Create equation:\n𝑥 = 1/3(𝑦12 + 𝑧12\n\n(iii)   Put a background image to a page and demonstrate all attributes of background image\n(iv)    Create unordered list of 5 fruits and ordered list of 3 flowers\n\n2. Create following table using XHTML tags. Properly align cells, give suitable cell padding and\ncell spacing, and apply background color, bold and emphasis necessary\n\nSubjectA\nSem1             SubjectB\nSubjectC\nSubjectE\nDepartment                  Sem2             SubjectF\nSubjectG\nSubjectH\nSem3             SubjectI\nSubjectJ\n\n3. Use HTML5 for performing following tasks:\n(i)     Draw a square using HTML5 SVG , fill the square with green color and make 6px brown\nstroke width\n(ii)    Write the following mathematical expression by using HTML5 MathML.\nd=x2-y2\n(iii)   Redirecting current page to another page after 5 seconds using HTML5 meta tag\n4. Demonstrate the following HTML5 Semantic tags- <article>, <aside>, <details>, <figcaption>,\n<figure>, <footer>, <header>, <main>, <mark>, <section> for a webpage that gives information\nabout travel experience.\n\n5. Create   a   class called income, and make it a background color of #0ff.\nCreate   a   class called expenses, and make it a background color of #f0f.\nCreate   a   class called profit, and make it a background color of #f00.\n\nThroughout the document, any text that mentions income, expenses, or profit, attach the\nappropriate class to that piece of text. Further create following line of text in the same document:\n\nThe current price is 50₹ and new price is 40₹\n\n6. Change the tag li to have the following properties:\nA display status of inline\nA medium, double-lined, black border\nNo list style type\nAdd the following properties to the style for li:\nMargin of 5px\nPadding of 10px to the top, 20px to the right, 10px to the bottom, and 20px to\nthe left\nAlso demonstrate list style type with user defined image logos\n\n7. Create following web page using HTML and CSS with tabular layout\n\n8. Create following calculator interface with HTML and CSS\n\n9. Write a Java Script program that on clicking a button, displays scrolling text which moves from\nleft to right with a small delay\n\n10. Create a webpage containing 3 overlapping images using HTML, CSS and JS. Further when the\nmouse is over any image, it should be on the top and fully displayed.",
+   "textbooks": [],
+   "references": [],
+   "flags": [
+    "no-textbooks",
+    "thin-module"
+   ],
+   "labPrograms": [
+    "Create an XHTML page using tags to accomplish the following: (i) A paragraph containing text “All that glitters is not gold”. Bold face and italicize this text (ii) Create equation: 𝑥 = 1/3(𝑦12 + 𝑧12 (iii) Put a background image to a page and demonstrate all attributes of background image (iv) Create unordered list of 5 fruits and ordered list of 3 flowers",
+    "Create following table using XHTML tags. Properly align cells, give suitable cell padding and cell spacing, and apply background color, bold and emphasis necessary SubjectA Sem1 SubjectB SubjectC SubjectE Department Sem2 SubjectF SubjectG SubjectH Sem3 SubjectI SubjectJ",
+    "Use HTML5 for performing following tasks: (i) Draw a square using HTML5 SVG , fill the square with green color and make 6px brown stroke width (ii) Write the following mathematical expression by using HTML5 MathML. d=x2-y2 (iii) Redirecting current page to another page after 5 seconds using HTML5 meta tag",
+    "Demonstrate the following HTML5 Semantic tags- <article>, <aside>, <details>, <figcaption>, <figure>, <footer>, <header>, <main>, <mark>, <section> for a webpage that gives information about travel experience.",
+    "Create a class called income, and make it a background color of #0ff. Create a class called expenses, and make it a background color of #f0f. Create a class called profit, and make it a background color of #f00. Throughout the document, any text that mentions income, expenses, or profit, attach the appropriate class to that piece of text. Further create following line of text in the same document: The current price is 50₹ and new price is 40₹",
+    "Change the tag li to have the following properties: A display status of inline A medium, double-lined, black border No list style type Add the following properties to the style for li: Margin of 5px Padding of 10px to the top, 20px to the right, 10px to the bottom, and 20px to the left Also demonstrate list style type with user defined image logos",
+    "Create following web page using HTML and CSS with tabular layout",
+    "Create following calculator interface with HTML and CSS",
+    "Write a Java Script program that on clicking a button, displays scrolling text which moves from left to right with a small delay",
+    "Create a webpage containing 3 overlapping images using HTML, CSS and JS. Further when the mouse is over any image, it should be on the top and fully displayed."
+   ],
+   "sourceFile": "BPLCK105A.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BPLCK105A.pdf",
+   "textQuality": "ok"
+  },
+  "BPLCK105B": {
+   "code": "BPLCK105B",
+   "altCodes": [
+    "205B"
+   ],
+   "title": "Introduction to Python Programming",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 2,
+    "T": 0,
+    "P": 2,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "Learn the syntax and semantics of the Python programming language.",
+    "Illustrate the process of structuring the data using lists, tuples",
+    "Appraise the need for working with various documents like Excel, PDF, Word and Others.",
+    "Demonstrate the use of built-in functions to navigate the file system.",
+    "Implement the Object Oriented Programming concepts in Python."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Python Basics: Entering Expressions into the Interactive Shell, The Integer, Floating-Point, and\nString Data Types, String Concatenation and Replication, Storing Values in Variables, Your First\nProgram, Dissecting Your Program, Flow control: Boolean Values, Comparison Operators,\nBoolean Operators,Mixing Boolean and Comparison Operators, Elements of Flow Control,\nProgram Execution, Flow Control Statements, Importing Modules,Ending a Program Early with\nsys.exit(), Functions: def Statements with Parameters, Return Values and return Statements,The\nNone Value, Keyword Arguments and print(), Local and Global Scope, The global Statement,\nException Handling, A Short Program: Guess the Number"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Lists: The List Data Type, Working with Lists, Augmented Assignment Operators, Methods,\nExample Program: Magic 8 Ball with a List, List-like Types: Strings and Tuples, References,\n\nDictionaries and Structuring Data: The Dictionary Data Type, Pretty Printing, Using Data\nStructures to Model Real-World Things,"
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Manipulating Strings: Working with Strings, Useful String Methods, Project: Password Locker,\nProject: Adding Bullets to Wiki Markup\n\nReading and Writing Files: Files and File Paths, The os.path Module, The File Reading/Writing\nProcess, Saving Variables with the shelve Module,Saving Variables with the print.format()\nFunction, Project: Generating Random Quiz Files, Project: Multiclipboard,"
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Organizing Files: The shutil Module, Walking a Directory Tree, Compressing Files with the\nzipfile Module, Project: Renaming Files with American-Style Dates to European-Style\nDates,Project: Backing Up a Folder into a ZIP File,\n\nDebugging: Raising Exceptions, Getting the Traceback as a String, Assertions, Logging, IDLE‟s\nDebugger."
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Classes and objects: Programmer-defined types, Attributes, Rectangles, Instances as return\nvalues, Objects are mutable, Copying,\n\nClasses and functions: Time, Pure functions, Modifiers, Prototyping versus planning,\n\nClasses and methods: Object-oriented features, Printing objects, Another example, A more\ncomplicated example,Theinit method, The __str__ method, Operator overloading, Type-based\ndispatch, Polymorphism, Interface and implementation,"
+    }
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in handling loops and creation of functions.",
+    "Identify the methods to create and manipulate lists, tuples and dictionaries.",
+    "Develop programs for string processing and file organization",
+    "Interpret the concepts of Object-Oriented Programming as used in Python."
+   ],
+   "practical": "Programming Exercises:\n\n1. a. Develop a program to read the student details like Name, USN, and Marks in three subjects. Display\nthe student details, total marks and percentage with suitable messages.\nb. Develop a program to read the name and year of birth of a person. Display whether the person is a\nsenior citizen or not.\n\n2. a. Develop a program to generate Fibonacci sequence of length (N). Read N from the console.\nb. Write a function to calculate factorial of a number. Develop a program to compute binomial\ncoefficient (Given N and R).\n\n3. Read N numbers from the console and create a list. Develop a program to print mean, variance and\nstandard deviation with suitable messages.\n\n4. Read a multi-digit number (as chars) from the console. Develop a program to print the frequency of\neach digit with suitable message.\n\n5. Develop a program to print 10 most frequently appearing words in a text file. [Hint: Use dictionary\n\nwith distinct words and their frequency of occurrences. Sort the dictionary in the reverse order of\nfrequency and display dictionary slice of first 10 items]\n\n6. Develop a program to sort the contents of a text file and write the sorted contents into a separate text\nfile. [Hint: Use string methods strip(), len(), list methods sort(), append(), and file methods open(),\nreadlines(), and write()].\n\n7. Develop a program to backing Up a given Folder (Folder in a current working directory) into a ZIP\nFile by using relevant modules and suitable methods.\n\n8. Write a function named DivExp which takes TWO parameters a, b and returns a value c (c=a/b). Write\nsuitable assertion for a>0 in function DivExp and raise an exception for when b=0. Develop a suitable\nprogram which reads two values from the console and calls a function DivExp.\n\n9. Define a function which takes TWO objects representing complex numbers and returns new complex\nnumber with a addition of two complex numbers. Define a suitable class ‘Complex’ to represent the\ncomplex number. Develop a program to read N (N >=2) complex numbers and to compute the addition\nof N complex numbers.\n\n10. Develop a program that uses class Student which prompts the user to enter marks in three subjects and\ncalculates total marks, percentage and displays the score card details. [Hint: Use list to store the marks\nin three subjects and total marks. Use __init__() method to initialize name, USN and the lists to store\nmarks and total, Use getMarks() method to read marks into the list, and display() method to display the\nscore card details.]",
+   "textbooks": [
+    "Al Sweigart,“Automate the Boring Stuff with Python”,1stEdition, No Starch Press, 2015. (Available under CC-BY-NC-SA license at https://automatetheboringstuff.com/) (Chapters 1 to 18, except 12) for lambda functions use this link: https://www.learnbyexample.org/python-lambda-function/",
+    "Allen B. Downey, “Think Python: How to Think Like a Computer Scientist”, 2nd Edition, Green Tea Press, 2015. (Available under CC-BY-NC license at http://greenteapress.com/thinkpython2/thinkpython2.pdf (Chapters 13, 15, 16, 17, 18) (Download pdf/html files from the above link)"
+   ],
+   "references": [],
+   "flags": [],
+   "labPrograms": [
+    "a. Develop a program to read the student details like Name, USN, and Marks in three subjects. Display the student details, total marks and percentage with suitable messages. b. Develop a program to read the name and year of birth of a person. Display whether the person is a senior citizen or not.",
+    "a. Develop a program to generate Fibonacci sequence of length (N). Read N from the console. b. Write a function to calculate factorial of a number. Develop a program to compute binomial coefficient (Given N and R).",
+    "Read N numbers from the console and create a list. Develop a program to print mean, variance and standard deviation with suitable messages.",
+    "Read a multi-digit number (as chars) from the console. Develop a program to print the frequency of each digit with suitable message.",
+    "Develop a program to print 10 most frequently appearing words in a text file. [Hint: Use dictionary with distinct words and their frequency of occurrences. Sort the dictionary in the reverse order of frequency and display dictionary slice of first 10 items]",
+    "Develop a program to sort the contents of a text file and write the sorted contents into a separate text file. [Hint: Use string methods strip(), len(), list methods sort(), append(), and file methods open(), readlines(), and write()].",
+    "Develop a program to backing Up a given Folder (Folder in a current working directory) into a ZIP File by using relevant modules and suitable methods.",
+    "Write a function named DivExp which takes TWO parameters a, b and returns a value c (c=a/b). Write suitable assertion for a>0 in function DivExp and raise an exception for when b=0. Develop a suitable program which reads two values from the console and calls a function DivExp.",
+    "Define a function which takes TWO objects representing complex numbers and returns new complex number with a addition of two complex numbers. Define a suitable class ‘Complex’ to represent the complex number. Develop a program to read N (N >=2) complex numbers and to compute the addition of N complex numbers.",
+    "Develop a program that uses class Student which prompts the user to enter marks in three subjects and calculates total marks, percentage and displays the score card details. [Hint: Use list to store the marks in three subjects and total marks. Use __init__() method to initialize name, USN and the lists to store marks and total, Use getMarks() method to read marks into the list, and display() method to display the score card details.]"
+   ],
+   "sourceFile": "BPLCK105B.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BPLCK105B.pdf",
+   "textQuality": "ok"
+  },
+  "BPLCK105C": {
+   "code": "BPLCK105C",
+   "altCodes": [
+    "BPLCK205C"
+   ],
+   "title": "Basics of Java Programming",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 2,
+    "T": 0,
+    "P": 2,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "Learn fundamental features of object oriented language and JAVA",
+    "Set up Java JDK environment to create, debug and run simple Java programs.",
+    "Learn object oriented concepts using programming examples.",
+    "Study the concepts of importing of packages and exception handling mechanism."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "An Overview of Java: Object-Oriented Programming, A First Simple Program, A Second Short Program, Two\nControl Statements, Using Blocks of Code, Lexical Issues, The Java Class Libraries, Data Types, Variables, and\nArrays: Java Is a Strongly Typed Language, The Primitive Types, Integers, Floating-Point Types, Characters,\nBooleans, A Closer Look at Literals, Variables, Type Conversion and Casting, Automatic Type Promotion in\nExpressions, Arrays, A Few Words About Strings"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Operators: Arithmetic Operators, The Bitwise Operators, Relational Operators, Boolean Logical Operators, The\nAssignment Operator, The ? Operator, Operator Precedence, Using Parentheses, Control Statements: Java‟s\nSelection Statements, Iteration Statements, Jump Statements."
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introducing Classes: Class Fundamentals, Declaring Objects, Assigning Object Reference Variables,\nIntroducing Methods, Constructors, The this Keyword, Garbage Collection, The finalize( ) Method, A\nStack Class, A Closer Look at Methods and Classes: Overloading Methods, Using Objects as\nParameters, A Closer Look at Argument Passing, Returning Objects, Recursion, Introducing Access\nControl, Understanding static, Introducing final, Arrays Revisited"
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Inheritance: Inheritance, Using super, Creating a Multilevel Hierarchy, When Constructors Are\nCalled, Method Overriding, Dynamic Method Dispatch, Using Abstract Classes, Using final with\nInheritance, The Object Class."
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Packages and Interfaces: Packages, Access Protection, Importing Packages, Interfaces, Exception Handling:\nException-Handling Fundamentals, Exception Types, Uncaught Exceptions, Using try and catch, Multiple catch\nClauses, Nested try Statements, throw, throws, finally, Java‟s Built-in Exceptions, Creating Your Own Exception\nSubclasses, Chained Exceptions, Using Exceptions."
+    }
+   ],
+   "outcomes": [
+    "To explain the features and object oriented concepts in JAVA programming",
+    "To analyse working of bitwise operators in JAVA",
+    "To develop simple programs based on polymorphism and inheritance",
+    "To describe the concepts of importing packages and exception handling mechanism"
+   ],
+   "practical": "Programming Assignments\n\n1. Write a JAVA program that prints all real solutions to the quadratic equation ax2+bx+c=0. Read in a,\nb, c and use the quadratic formula.\n2. Write a JAVAprogram for multiplication of two arrays.\n3. Demonstrate the following operations and sign extension with Java programs\n(i)     << (ii) >> (iii) >>>\n4. Write aJAVA program to sort list of elements in ascending and descending order\n\n5. Create a JAVA class called Student with the following details as variables within it.\n\nUSN\nNAME\nBRANCH\nPHONE\nPERCENTAGE\nWrite a JAVA program to create n Student objects and print the USN, Name, Branch, Phone, and percentage\nof these objects with suitable headings.\n\n6. Write a JAVA program demonstrating Method overloading and Constructor overloading.\n\n7. Design a super class called Staff with details as StaffId, Name, Phone, Salary. Extend this class by\nwriting three subclasses namely Teaching (domain, publications), Technical (skills), and Contract\n(period). Write a JAVA program to read and display at least 3 staff objects of all three categories.\n\n8. Demonstrate dynamic dispatch using abstract class in JAVA.\n\n9. Create two packages P1 and P2. In package P1, create class A, class B inherited from A, class C . In\npackage P2, create class D inherited from class A in package P1 and class E. Demonstrate working of\naccess modifiers (private, public, protected, default) in all these classes using JAVA.\n10. Write a JAVA program to read two integers a and b. Compute a/b and print, when b is not zero. Raise\nan exception when b is equal to zero. Also demonstrate working of ArrayIndexOutOfBoundException.",
+   "textbooks": [
+    "Herbert Schildt, Java The Complete Reference, 7th Edition, Tata McGraw Hill, 2007."
+   ],
+   "references": [],
+   "flags": [],
+   "labPrograms": [
+    "Write a JAVA program that prints all real solutions to the quadratic equation ax2+bx+c=0. Read in a, b, c and use the quadratic formula.",
+    "Write a JAVAprogram for multiplication of two arrays.",
+    "Demonstrate the following operations and sign extension with Java programs (i) << (ii) >> (iii) >>>",
+    "Write aJAVA program to sort list of elements in ascending and descending order",
+    "Create a JAVA class called Student with the following details as variables within it. USN NAME BRANCH PHONE PERCENTAGE Write a JAVA program to create n Student objects and print the USN, Name, Branch, Phone, and percentage of these objects with suitable headings.",
+    "Write a JAVA program demonstrating Method overloading and Constructor overloading.",
+    "Design a super class called Staff with details as StaffId, Name, Phone, Salary. Extend this class by writing three subclasses namely Teaching (domain, publications), Technical (skills), and Contract (period). Write a JAVA program to read and display at least 3 staff objects of all three categories.",
+    "Demonstrate dynamic dispatch using abstract class in JAVA.",
+    "Create two packages P1 and P2. In package P1, create class A, class B inherited from A, class C . In package P2, create class D inherited from class A in package P1 and class E. Demonstrate working of access modifiers (private, public, protected, default) in all these classes using JAVA.",
+    "Write a JAVA program to read two integers a and b. Compute a/b and print, when b is not zero. Raise an exception when b is equal to zero. Also demonstrate working of ArrayIndexOutOfBoundException."
+   ],
+   "sourceFile": "BPLCK105C.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BPLCK105C.pdf",
+   "textQuality": "ok"
+  },
+  "BPLCK105D": {
+   "code": "BPLCK105D",
+   "altCodes": [
+    "BPLCK205D"
+   ],
+   "title": "Introduction to C++ Programming",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 2,
+    "T": 0,
+    "P": 2,
+    "S": 0
+   },
+   "examHours": "03",
+   "type": "Theory",
+   "objectives": [
+    "Understanding about object oriented programming and Gain knowledge about the capability to store information together in an object.",
+    "Understand the capability of a class to rely upon another class and functions.",
+    "Understand about constructors which are special type of functions.",
+    "Create and process data in files using file I/O functions",
+    "Use the generic programming features of C++ including Exception handling"
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction to Object Oriented Programming: Computer programming background- C++ overview.\nFirst C++ Program -Basic C++ syntax, Object Oriented Programming: What is an object, Classes,\nmethods and messages, abstraction and encapsulation, inheritance, abstract classes, polymorphism."
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Functions in C++: Tokens – Keywords – Identifiers and constants – Operators in C++ – Scope\nresolution operator – Expressions and their types – Special assignment expressions – Function\nprototyping – Call by reference – Return by reference – Inline functions -Default arguments –\nFunction overloading."
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Inheritance & Polymorphism: Derived class Constructors, destructors-Types of Inheritance-\nDefining Derived classes, Single Inheritance, Multiple, Hierarchical Inheritance, Hybrid Inheritance."
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "I/O Streams: C++ Class Hierarchy- File Stream-Text File Handling- Binary File Handling during file\noperations."
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Exception Handling: Introduction to Exception - Benefits of Exception handling- Try and catch\nblockThrow statement- Pre-defined exceptions in C++"
+    }
+   ],
+   "outcomes": [
+    "Able to understand and design the solution to a problem using object-oriented programming concepts.",
+    "Able to reuse the code with extensible Class types, User-defined operators and function Overloading.",
+    "Achieve code reusability and extensibility by means of Inheritance and Polymorphism",
+    "Implement the features of C++ including templates, exceptions and file handling for providing programmed solutions to complex problems."
+   ],
+   "practical": "Programming Assignments:\n\n1. Write a C++ program to sort the elements in ascending and descending order.\n2. Write a C++ program to find the sum of all the natural numbers from 1 to n.\n\n3. Write a C++ program to swap 2 values by writing a function that uses call by reference technique.\n\n4. Write a C++ program to demonstrate function overloading for the following prototypes.\n\nadd(int a, int b)\nadd(double a, double b)\n\n5. Create a class named Shape with a function that prints \"This is a shape\". Create another class named\nPolygon inheriting the Shape class with the same function that prints \"Polygon is a shape\". Create two\nother classes named Rectangle and Triangle having the same function which prints \"Rectangle is a\npolygon\" and \"Triangle is a polygon\" respectively. Again, make another class named Square having\nthe same function which prints \"Square is a rectangle\".Now, try calling the function by the object of\neach of these classes.\n\n6.Suppose we have three classes Vehicle, FourWheeler, and Car. The class Vehicle is the base class,\nthe class FourWheeler is derived from it and the class Car is derived from the class FourWheeler. Class\nVehicle has a method 'vehicle' that prints 'I am a vehicle', class FourWheeler has a method\n'fourWheeler' that prints 'I have four wheels', and class Car has a method 'car' that prints 'I am a car'.\nSo, as this is a multi-level inheritance; we can have access to all the other classes methods from the\nobject of the class Car. We invoke all the methods from a Car object and print the corresponding\noutputs of the methods.\nSo, if we invoke the methods in this order, car(), fourWheeler(), and vehicle(), then the output will be\n\nI am a car\nI have four wheels\nI am a vehicle\nWrite a C++ program to demonstrate multilevel inheritance using this.\n\n7. Write a C++ program to create a text file, check file created or not, if created it will write some text\ninto the file and then read the text from the file.\n\n8.Write aC++ program to write and read time in/from binary file using fstream\n\n9. Write a function which throws a division by zero exception and catch it in catch block. Write a C++\nprogram to demonstrate usage of try, catch and throw to handle exception.\n\n10. Write a C++ program function which handles array of bounds exception using C++.",
+   "textbooks": [
+    "Bhushan Trivedi, “Programming with ANSI C++”, Oxford Press, Second Edition, 2012.",
+    "Balagurusamy E, Object Oriented Programming with C++, Tata McGraw Hill Education Pvt.Ltd , Fourth Edition 2010."
+   ],
+   "references": [],
+   "flags": [],
+   "labPrograms": [
+    "Write a C++ program to sort the elements in ascending and descending order.",
+    "Write a C++ program to find the sum of all the natural numbers from 1 to n.",
+    "Write a C++ program to swap 2 values by writing a function that uses call by reference technique.",
+    "Write a C++ program to demonstrate function overloading for the following prototypes. add(int a, int b) add(double a, double b)",
+    "Create a class named Shape with a function that prints \"This is a shape\". Create another class named Polygon inheriting the Shape class with the same function that prints \"Polygon is a shape\". Create two other classes named Rectangle and Triangle having the same function which prints \"Rectangle is a polygon\" and \"Triangle is a polygon\" respectively. Again, make another class named Square having the same function which prints \"Square is a rectangle\".Now, try calling the function by the object of each of these classes.",
+    "Suppose we have three classes Vehicle, FourWheeler, and Car. The class Vehicle is the base class, the class FourWheeler is derived from it and the class Car is derived from the class FourWheeler. Class Vehicle has a method 'vehicle' that prints 'I am a vehicle', class FourWheeler has a method 'fourWheeler' that prints 'I have four wheels', and class Car has a method 'car' that prints 'I am a car'. So, as this is a multi-level inheritance; we can have access to all the other classes methods from the object of the class Car. We invoke all the methods from a Car object and print the corresponding outputs of the methods. So, if we invoke the methods in this order, car(), fourWheeler(), and vehicle(), then the output will be I am a car I have four wheels I am a vehicle Write a C++ program to demonstrate multilevel inheritance using this.",
+    "Write a C++ program to create a text file, check file created or not, if created it will write some text into the file and then read the text from the file.",
+    "Write aC++ program to write and read time in/from binary file using fstream",
+    "Write a function which throws a division by zero exception and catch it in catch block. Write a C++ program to demonstrate usage of try, catch and throw to handle exception.",
+    "Write a C++ program function which handles array of bounds exception using C++."
+   ],
+   "sourceFile": "BPLCK105D.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BPLCK105D.pdf",
+   "textQuality": "ok"
+  },
+  "BPOPS103": {
+   "code": "BPOPS103",
+   "altCodes": [
+    "203"
+   ],
+   "title": "Principles of Programming using C",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 3,
+   "ltps": {
+    "L": 2,
+    "T": 0,
+    "P": 2,
+    "S": 0
+   },
+   "examHours": "3+2",
+   "type": "Integrated",
+   "objectives": [
+    "CLO 1. Elucidate the basic architecture and functionalities of a Computer",
+    "CLO 2. Apply programming constructs of C language to solve the real-world problems",
+    "CLO 3.Explore user-defined data structures like arrays, structures and pointers in implementing solutions to problems",
+    "CLO 4. Design and Develop Solutions to problems using structured programming constructs such as functions and procedures"
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 6,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Introduction to C: Introduction to computers, input and output devices, designing efficient\nprograms. Introduction to C, Structure of C program, Files used in a C program,\nCompilers, Compiling and executing C programs,          variables, constants, Input/output\nstatements in C,"
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 6,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Operators in C, Type conversion and typecasting.\nDecision control and Looping statements: Introduction to decision control, Conditional\nbranching statements, iterative statements, nested loops, break and continue statements,\ngoto statement."
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 8,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Functions: Introduction using functions, Function definition, function declaration, function call, return\nstatement, passing parameters to functions, scope of variables, storage classes, recursive functions.\nArrays: Declaration of arrays, accessing the elements of an array, storing values in arrays, Operations on\narrays, Passing arrays to functions, two dimensional arrays, operations on two-dimensional arrays, two-\ndimensional arrays to functions, multidimensional arrays, applications of arrays."
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 6,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Strings and Pointers: Introduction, string taxonomy, operations on strings, Miscellaneous string and\ncharacter functions, arrays of strings. Pointers: Introduction to pointers, declaring pointer variables, Types of\npointers, Passing arguments to functions using pointers"
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 6,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Structure, Union, and Enumerated Data Type: Introduction, structures and functions, Unions, unions\ninside structures, Enumerated data type.\nFiles: Introduction to files, using files in C, reading and writing data files. , Detecting end of file"
+    }
+   ],
+   "outcomes": [
+    "Elucidate the basic architecture and functionalities of a computer and also recognize the hardware parts.",
+    "Apply programming constructs of C language to solve the real world problem",
+    "Explore user-defined data structures like arrays in implementing solutions to problems like searching and sorting",
+    "Explore user-defined data structures like structures, unions and pointers in implementing solutions",
+    "Design and Develop Solutions to problems using modular programming constructs using functions"
+   ],
+   "practical": "Programming Assignments\n\n1 Simulation of a SimpleCalculator.\n2 Compute the roots of a quadratic equation by accepting the coefficients. Print appropriate messages.\n3 An electricity board charges the following rates for the use of electricity: for the first 200 units 80 paise per unit:\nfor the next 100 units 90 paise per unit: beyond 300 units Rs 1 per unit. All users are charged a minimum of Rs.\n100 as meter charge. If the total amount is more than Rs 400, then an additional surcharge of 15% of total amount\nis charged. Write a program to read the name of the user, number of units consumed and print out the charges.\n4. Write a C Program to display the following by reading the number of rows as input,\n1 2 1\n1 2 3 2 1\n12 3 4 3 2 1\n---------------------------\nnth row\n5 Implement Binary Search on Integers.\n6 Implement Matrix multiplication and validate the rules of multiplication.\n7 Compute sin(x)/cos(x) using Taylor series approximation. Compare your result with the built-in library function.\nPrint both the results with appropriate inferences.\n8 Sort the given set of N numbers using Bubble sort.\n9 Write functions to implement string operations such as compare, concatenate, and find string length. Use the\nparameter passing techniques.\n10 Implement structures to read, write and compute average- marks of the students, list the students scoring above\nand below the average marks for a class of N students.\n11 Develop a program using pointers to compute the sum, mean and standard deviation of all elements stored in\nan array of N real numbers.\n12. Write a C program to copy a text file to another, read both the input file name and target file name.",
+   "textbooks": [
+    "Computer fundamentals and programming in c, “Reema Thareja”, Oxford University, Second edition,"
+   ],
+   "references": [
+    "E. Balaguruswamy, Programming in ANSI C, 7th Edition, Tata McGraw-Hill.",
+    "Brian W. Kernighan and Dennis M. Ritchie, The ‘C’ Programming Language, Prentice Hall of India."
+   ],
+   "flags": [],
+   "labPrograms": [
+    "Simulation of a SimpleCalculator.",
+    "Compute the roots of a quadratic equation by accepting the coefficients. Print appropriate messages.",
+    "An electricity board charges the following rates for the use of electricity: for the first 200 units 80 paise per unit: for the next 100 units 90 paise per unit: beyond 300 units Rs 1 per unit. All users are charged a minimum of Rs. 100 as meter charge. If the total amount is more than Rs 400, then an additional surcharge of 15% of total amount is charged. Write a program to read the name of the user, number of units consumed and print out the charges.",
+    "Write a C Program to display the following by reading the number of rows as input, 1 2 1 1 2 3 2 1 12 3 4 3 2 1 --------------------------- nth row",
+    "Implement Binary Search on Integers.",
+    "Implement Matrix multiplication and validate the rules of multiplication.",
+    "Compute sin(x)/cos(x) using Taylor series approximation. Compare your result with the built-in library function. Print both the results with appropriate inferences.",
+    "Sort the given set of N numbers using Bubble sort.",
+    "Write functions to implement string operations such as compare, concatenate, and find string length. Use the parameter passing techniques.",
+    "Implement structures to read, write and compute average- marks of the students, list the students scoring above and below the average marks for a class of N students.",
+    "Develop a program using pointers to compute the sum, mean and standard deviation of all elements stored in an array of N real numbers.",
+    "Write a C program to copy a text file to another, read both the input file name and target file name."
+   ],
+   "sourceFile": "BPOPS103.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BPOPS103.pdf",
+   "textQuality": "ok"
+  },
+  "BPWSK106": {
+   "code": "BPWSK106",
+   "altCodes": [],
+   "title": "Professional Writing Skills in English",
+   "semester": 2,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 1,
+   "ltps": {
+    "L": 1,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "01",
+   "type": "Theory",
+   "objectives": [
+    "The course Professional Writing Skills in English (22PWS26) will enable the students,",
+    "To Identify the Common Errors in Writing and Speaking of English.",
+    "To Achieve better Technical writing and Presentation skills for employment.",
+    "To read Technical proposals properly and make them to write good technical reports.",
+    "To Acquire Employment and Workplace communication skills.",
+    "To learn about Techniques of Information Transfer through presentation in different level."
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Identifying Common Errors in Writing and Speaking English : Common errors identification in parts of speech,\nUse of verbs and phrasal verbs, Auxiliary verbs and their forms, Subject Verb Agreement (Concord Rules), Common errors\nin Subject-verb agreement, Sequence of Tenses and errors identification in Tenses. Words Confused/Misused."
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Nature and Style of sensible writing: Organizing Principles of Paragraphs in Documents, Writing Introduction and\nConclusion, Importance of Proper Punctuation, Precise writing and Techniques in Essay writing, Sentence arrangements\nand Corrections activities. Misplaced modifiers, Contractions, Collocations, Word Order, Errors due to the Confusion of words."
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Technical Reading and Writing Practices: Technical writing process, Introduction to Technical Reports writing,\nSignificance of Reports, Types of Reports. Introduction to Technical Proposals Writing, Types of Technical Proposals,\nCharacteristics of Technical Proposals. Scientific Writing Process. Grammar – Voices and Reported Speech, Spotting Error\n& Sentence Improvement, Cloze Test and Theme Detection Exercises."
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Professional Communication for Employment: Listening Comprehension, Types of Listening, Listening Barriers,\nImproving Listening Skills. Reading Comprehension, Tips for effective reading. Job Applications, Types of\nofficial/employment/business Letters, Resume vs. Bio Data, Profile, CV. Writing effective resume for employment, Emails,\nBlog Writing and Memos."
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Professional Communication at Workplace: Group Discussion and Professional Interviews, Characteristics and Strategies\nof a GD and PI’s, Intra and Interpersonal Communication Skills at workplace, Non-Verbal Communication Skills and its\nimportance in GD and Interview. Presentation skills and Formal Presentations by Students, Strategies of Presentation Skills."
+    }
+   ],
+   "outcomes": [
+    "To understand and identify the Common Errors in Writing and Speaking.",
+    "To Achieve better Technical writing and Presentation skills.",
+    "To read Technical proposals properly and make them to Write good technical reports.",
+    "Acquire Employment and Workplace communication skills.",
+    "To learn about Techniques of Information Transfer through presentation in different level."
+   ],
+   "practical": null,
+   "textbooks": [
+    "“Professional Writing Skills in English” published by Fillip Learning – Education (ILS), Bangalore – 2022.",
+    "“Functional English” (As per AICTE 2018 Model Curriculum) (ISBN-978-93-5350-047-4) Cengage learning India Pvt Limited [Latest Edition 2019]."
+   ],
+   "references": [
+    "English for Engineers by N.P.Sudharshana and C.Savitha, Cambridge University Press – 2018.",
+    "Technical Communication by Gajendra Singh Chauhan and Et al, (ISBN-978-93-5350-050-4), Cengage learning India Pvt Limited [Latest Revised Edition] - 2019.",
+    "Technical Communication – Principles and Practice, Third Edition by Meenakshi Raman and Sangeetha Sharma, Oxford University Press 2017.",
+    "High School English Grammar & Composition by Wren and Martin, S Chandh & Company Ltd – 2015.",
+    "Effective Technical Communication – Second Edition by M Ashraf Rizvi, McGraw Hill Education (India) Private"
+   ],
+   "flags": [],
+   "sourceFile": "BPWSK106.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BPWSK106.pdf",
+   "textQuality": "ok"
+  },
+  "BSFHK158": {
+   "code": "BSFHK158",
+   "altCodes": [
+    "258"
+   ],
+   "title": "Scientific Foundations of Health",
+   "semester": 1,
+   "cie": 50,
+   "see": 50,
+   "totalMarks": 100,
+   "credits": 1,
+   "ltps": {
+    "L": 1,
+    "T": 0,
+    "P": 0,
+    "S": 0
+   },
+   "examHours": "01",
+   "type": "Theory",
+   "objectives": [
+    "The course Scientific Foundations of Health (22SFH18/28) will enable the students,",
+    "To know about Health and wellness (and its Beliefs) & It’s balance for positive mindset.",
+    "To Build the healthy lifestyles for good health for their better future.",
+    "To Create a Healthy and caring relationships to meet the requirements of good/social/positive life.",
+    "To learn about Avoiding risks and harmful habits in their campus and outside the campus for their bright future",
+    "To Prevent and fight against harmful diseases for good health through positive mindset"
+   ],
+   "modules": [
+    {
+     "n": 1,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Good Health & It’s balance for positive mindset: Health -Importance of Health, Influencing factors of Health,\nHealth beliefs, Advantages of good health, Health & Behavior, Health & Society, Health & family, Health & Personality,\nPsychological disorders-Methods to improve good psychological health, Changing health habits for good health."
+    },
+    {
+     "n": 2,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Building of healthy lifestyles for better future: Developing healthy diet for good health, Food & health, Nutritional\nguidelines for good health, Obesity & overweight disorders and its management, Eating disorders, Fitness components for\nhealth, Wellness and physical function, How to avoid exercise injuries."
+    },
+    {
+     "n": 3,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Creation of Healthy and caring relationships : Building communication skills, Friends and friendship - Education,\nthe value of relationship and communication skills, Relationships for Better or worsening of life, understanding of basic\ninstincts of life (more than a biology), Changing health behaviours through social engineering."
+    },
+    {
+     "n": 4,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Avoiding risks and harmful habits : Characteristics of health compromising behaviors, Recognizing and avoiding of\naddictions, How addiction develops, Types of addictions, influencing factors of addictions, Differences between addictive\npeople and non addictive people & their behaviors. Effects of addictions Such as..., how to recovery from addictions."
+    },
+    {
+     "n": 5,
+     "title": null,
+     "hours": 3,
+     "rbt": null,
+     "pedagogy": null,
+     "text": "Preventing & fighting against diseases for good health: How to protect from different types of infections, How to\nreduce risks for good health, Reducing risks & coping with chronic conditions, Management of chronic illness for Quality\nof life, Health & Wellness of youth :a challenge for upcoming future, Measuring of health & wealth status."
+    }
+   ],
+   "outcomes": [
+    "To understand and analyse about Health and wellness (and its Beliefs) & It’s balance for positive mindset.",
+    "Develop the healthy lifestyles for good health for their better future.",
+    "Build a Healthy and caring relationships to meet the requirements of good/social/positive life.",
+    "To learn about Avoiding risks and harmful habits in their campus and outside the campus for their bright future.",
+    "Prevent and fight against harmful diseases for good health through positive mindset."
+   ],
+   "practical": null,
+   "textbooks": [
+    "“Scientific Foundations of Health” – Study Material Prepared by Dr. L Thimmesha, Published in VTU - University Website.",
+    "“Scientific Foundations of Health”, (ISBN-978-81-955465-6-5) published by Infinite Learning Solutions, Bangalore – 2022.",
+    "Health Psychology - A Textbook, FOURTH EDITION by Jane Ogden McGraw Hill Education (India) Private Limited - Open University Press."
+   ],
+   "references": [
+    "Health Psychology (Second edition) by Charles Abraham, Mark Conner, Fiona Jones and Daryl O’Connor – Published by Routledge 711 Third Avenue, New York, NY 10017.",
+    "HEALTH PSYCHOLOGY (Ninth Edition) by SHELLEY E. TAYLOR - University of California, Los Angeles, McGraw Hill Education (India) Private Limited - Open University Press.",
+    "SWAYAM / NPTL/ MOOCS/ We blinks/ Internet sources/ YouTube videos and other materials / notes.",
+    "Scientific Foundations of Health (Health & Welness) - General Books published for university and colleges references by popular authors and published by the reputed publisher."
+   ],
+   "flags": [],
+   "sourceFile": "BSFH108.pdf",
+   "sourceUrl": "https://vtu.ac.in/pdf/2022syll/BSFH108.pdf",
+   "textQuality": "ok"
+  }
+ }
+}

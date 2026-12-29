@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useRoomConnection } from '../hooks/useRoomConnection.js';
 import CodeEditor from '../components/CodeEditor.jsx';
@@ -12,6 +12,7 @@ import AdminPanel from '../components/AdminPanel.jsx';
 import StatusBar from '../components/StatusBar.jsx';
 import RunPanel from '../components/RunPanel.jsx';
 import TestGradingPanel from '../components/TestGradingPanel.jsx';
+import LearningPanel from '../components/LearningPanel.jsx';
 
 const FILE_ERROR_MESSAGES = {
   forbidden: 'You do not have edit rights in this room.',
@@ -26,12 +27,18 @@ export default function Room() {
   const { roomId } = useParams();
   const { user, accessToken } = useAuth();
   const navigate = useNavigate();
+  // The study path opens a practice room with ?learn=1 so the Learning panel is already up,
+  // optionally on a given chapter, and with a way back to the lesson it came from.
+  const [params] = useSearchParams();
   const {
     status, room, you, roster, files, voiceUserIds, lastSavedAt, fatalError, removed, spotlightUserId,
     doc, emit, on
   } = useRoomConnection(roomId, accessToken);
 
   const [adminOpen, setAdminOpen] = useState(false);
+  const [learnOpen, setLearnOpen] = useState(() => params.get('learn') === '1');
+  const backParam = params.get('back');
+  const backTo = backParam && /^\/path(\/[A-Za-z0-9]+){0,2}$/.test(backParam) ? backParam : null;
   const [activePath, setActivePath] = useState(null);
   const [openPaths, setOpenPaths] = useState([]);
   const [fileError, setFileError] = useState('');
@@ -91,6 +98,15 @@ export default function Room() {
     const off = on('apphost:statusChanged', (status) => setAppHosting(status));
     return off;
   }, [on]);
+
+  // If the teacher switches Learning Mode off while a student has the
+  // workspace open, close it rather than leave them on a panel whose every
+  // request would now fail with not_enabled.
+  const learningEnabled = Boolean(room?.learningMode?.enabled);
+  useEffect(() => {
+    // Only once the room has loaded: before that learningEnabled is false simply because nothing has arrived yet.
+    if (room && !learningEnabled) setLearnOpen(false);
+  }, [room, learningEnabled]);
 
   // Reset the local "stop following" opt-out whenever spotlight target changes
   // (including turning off) — only the admin ends it for everyone; an
@@ -187,6 +203,12 @@ export default function Room() {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          {learningEnabled && (
+            <button onClick={() => setLearnOpen(true)}
+              className="rounded-lg bg-indigo-500/20 px-3 py-1.5 text-xs font-medium text-indigo-200 hover:bg-indigo-500/30">
+              📚 Learn {room.learningMode.language}
+            </button>
+          )}
           {appHosting.status === 'running' && appHosting.url && (
             <a href={appHosting.url} target="_blank" rel="noreferrer"
               className="rounded-lg bg-emerald-500/20 px-3 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/30">
@@ -268,6 +290,15 @@ export default function Room() {
           <AdminPanel room={room} roomId={roomId} emit={emit} on={on} onClose={() => setAdminOpen(false)} roster={roster} onOpenFile={openFile} />
         )}
       </div>
+
+      {learnOpen && learningEnabled && (
+        <LearningPanel
+          emit={emit} language={room.learningMode.language} userId={user.id}
+          focusChapterId={params.get('chapter')}
+          backLabel={backTo ? '← Back to my lesson' : undefined}
+          onClose={() => (backTo ? navigate(backTo) : setLearnOpen(false))}
+        />
+      )}
     </div>
   );
 }

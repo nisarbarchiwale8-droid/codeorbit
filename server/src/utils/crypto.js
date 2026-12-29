@@ -12,11 +12,12 @@ function key() {
   if (!config.encryptionKey) {
     throw new Error('ENCRYPTION_KEY is not configured on this server.');
   }
-  const buf = Buffer.from(config.encryptionKey, 'hex');
-  if (buf.length !== 32) {
-    throw new Error('ENCRYPTION_KEY must be 32 bytes hex-encoded (e.g. `openssl rand -hex 32`).');
-  }
-  return buf;
+  // Preferred form: 64 hex characters (`openssl rand -hex 32`), used as-is.
+  if (/^[0-9a-fA-F]{64}$/.test(config.encryptionKey)) return Buffer.from(config.encryptionKey, 'hex');
+  // Any other long random string (e.g. Render's generateValue, which is not hex)
+  // is stretched to 32 bytes with SHA-256 rather than rejected.
+  if (config.encryptionKey.length >= 32) return crypto.createHash('sha256').update(config.encryptionKey).digest();
+  throw new Error('ENCRYPTION_KEY must be 64 hex characters (e.g. `openssl rand -hex 32`) or another random string of at least 32 characters.');
 }
 
 export function encrypt(plaintext) {

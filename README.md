@@ -18,6 +18,7 @@ Most collaborative editors either give every participant identical, permanent wr
 - **Server-enforced roles & breakout groups** — admin / editor / viewer, live role changes, and the ability to split a room's files across sub-groups without splitting the session.
 - **Built-in voice channel** — WebRTC audio with speaking rights granted, muted, and revoked through the same authenticated signalling gateway, so a mute is enforced, not just displayed.
 - **AI Copilot** — contextual completion, explanation, and diagnosis, plus a multi-turn agent that can propose multi-file edits. Every suggestion is advisory: nothing touches the shared project until a human with edit rights accepts it. Works with AWS Bedrock, Anthropic, or Groq.
+- **Learning Mode — an AI-tutored course, not an answer machine** — a teacher turns on a structured, chapter-by-chapter syllabus (JavaScript, Python, Java, C, C++, C#, Go, Rust, PHP, Ruby, SQL — 11 courses, 5 chapters each). Students write the code themselves and it's graded by real execution against hidden tests. The AI tutor gives hints only and structurally cannot write into their code; a chapter unlocks only after they pass every test *and* explain their solution in their own words. Teachers see per-student progress — never the code itself.
 - **Sandboxed execution & test grading** — run the shared project or grade it against instructor-defined test cases in an isolated sandbox (Piston).
 - **Live app hosting & a remote terminal** — for the admin, with the tiered trust model stated plainly in the UI.
 - **Session replay & GitHub export** — scrub back to any point in a room's history, or export it as a real, per-author Git commit sequence.
@@ -49,6 +50,19 @@ To turn on optional features, copy `server/.env.example` to `server/.env` and fi
 | GitHub history export | nothing extra — connect a repo from the room's admin panel |
 
 ![Room administration panel](docs/screenshots/admin-panel.png)
+
+## Deploy for free on Render
+
+[`render.yaml`](render.yaml) describes one free Render web service that runs the server and serves the built site from the same address.
+
+1. Create a free MongoDB Atlas cluster. Under Network Access, allow `0.0.0.0/0`, because Render's free plan has no fixed address. Copy the connection string.
+2. In Render, choose **New → Blueprint** and pick this repository. Paste `MONGODB_URI`, and `GROQ_API_KEY` and/or `GEMINI_API_KEY`, into the form Render shows.
+3. Optionally, from your own computer, run `node server/scripts/atlas-setup.js you@example.com`. It copies the Study Path lessons already written locally into Atlas, and makes that account a super admin. Register the account on the live site first.
+
+Limits of the free plan:
+- The service sleeps after 15 minutes without visitors, and the next visit waits about a minute.
+- The Run button needs a Piston code runner, which can't run on Render. Set `PISTON_API_URL` if you have one somewhere else.
+- The integrated terminal and Live App Hosting are switched off (`ENABLE_HOST_EXEC=false`). They run commands on the server itself, and any user who creates a room is that room's admin.
 
 ## Project layout
 

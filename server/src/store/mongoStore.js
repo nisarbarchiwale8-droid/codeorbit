@@ -24,7 +24,7 @@ const RoomSchema = new Schema({
   language: String, ownerId: String, createdAt: Number, closed: Boolean,
   docLocked: Boolean, aiPolicy: Schema.Types.Mixed, members: Schema.Types.Mixed,
   banned: [String], maxParticipants: Number, testCases: Schema.Types.Mixed, breakout: Schema.Types.Mixed,
-  connectedRepo: Schema.Types.Mixed
+  connectedRepo: Schema.Types.Mixed, learningMode: Schema.Types.Mixed
 }, { versionKey: false, minimize: false });
 
 const DocStateSchema = new Schema({ _id: String, state: Buffer, updatedAt: Number }, { versionKey: false });
@@ -69,6 +69,33 @@ const AiSummarySchema = new Schema({
   createdBy: String, inputTokens: Number, outputTokens: Number
 }, { versionKey: false });
 
+// One document per (user, language) — not per room, so progress in a
+// language follows a student across every room a teacher enables it in.
+const LearningProgressSchema = new Schema({
+  _id: String, userId: { type: String, index: true }, language: String,
+  masteredChapters: [String], passedTasks: [String], currentChapterId: String, currentTaskId: String,
+  hintsUsedByTask: Schema.Types.Mixed, attemptsByTask: Schema.Types.Mixed,
+  // {chapterId, taskId, codeHash} — what the server last watched pass every
+  // test and is still waiting on an explanation for. Declared explicitly
+  // because Mongoose silently drops any field not in the schema: leaving
+  // passedTasks out here (as an earlier version did) would have made every
+  // chapter-completion check fail on a MongoDB deployment while passing on
+  // the file store, hiding the bug entirely in local testing.
+  pendingExplanation: Schema.Types.Mixed,
+  startedAt: Number, updatedAt: Number
+}, { versionKey: false, minimize: false });
+
+// Study Path: a student's profile (group, electives, per-module progress) and the
+// cached AI lessons. Free-form on purpose — the shape is owned by server/src/path,
+// and `strict: false` stops Mongoose silently dropping fields it wasn't told about
+// (the same trap the LearningProgress comment above describes).
+const PathProfileSchema = new Schema({ _id: String, userId: { type: String, index: true } }, { versionKey: false, minimize: false, strict: false });
+const PathLessonSchema = new Schema({ _id: String }, { versionKey: false, minimize: false, strict: false });
+// Small named collections for the learning & career features. `_id` is "<collection>:<id>";
+// the field is `collectionName`, not `collection`, because Mongoose reserves `collection`.
+const AppDocSchema = new Schema({ _id: String, collectionName: { type: String, index: true }, docId: String },
+  { versionKey: false, minimize: false, strict: false });
+
 export class MongoStore {
   constructor(uri) {
     this.uri = uri;
@@ -87,6 +114,10 @@ export class MongoStore {
     this.Contribution = mongoose.model('Contribution', ContributionSchema);
     this.Replay = mongoose.model('Replay', ReplaySchema);
     this.AiSummary = mongoose.model('AiSummary', AiSummarySchema);
+    this.LearningProgress = mongoose.model('LearningProgress', LearningProgressSchema);
+    this.PathProfile = mongoose.model('PathProfile', PathProfileSchema);
+    this.PathLesson = mongoose.model('PathLesson', PathLessonSchema);
+    this.AppDoc = mongoose.model('AppDoc', AppDocSchema);
     console.log('[store] connected to MongoDB');
   }
 
@@ -349,5 +380,97 @@ export class MongoStore {
   async listAiSummaries(roomId, { limit = 20 } = {}) {
     const rows = await this.AiSummary.find({ roomId }).sort({ at: -1 }).limit(limit);
     return rows.map((r) => this._pub(r));
+  }
+
+  // ---- Learning Mode progress ----
+  _learningKey(userId, language) {
+    return `${userId}:${language}`;
+  }
+
+  async getLearningProgress(userId, language) {
+    return this._pub(await this.LearningProgress.findById(this._learningKey(userId, language)));
+  }
+
+  async upsertLearningProgress(userId, language, patch) {
+    const _id = this._learningKey(userId, language);
+    const doc = await this.LearningProgress.findOneAndUpdate(
+      { _id },
+      {
+        $set: { ...patch, userId, language, updatedAt: Date.now() },
+        $setOnInsert: { startedAt: Date.now() }
+      },
+      { upsert: true, new: true }
+    );
+    return this._pub(doc);
+  }
+
+  // Batched for a teacher's class-progress view — one query, not N.
+  async listLearningProgressForUsers(userIds, language) {
+    const rows = await this.LearningProgress.find({ userId: { $in: userIds }, language });
+    return rows.map((r) => this._pub(r));
+  }
+
+  // ---- Study Path ----
+  async getPathProfile(userId) {
+    return this._pub(await this.PathProfile.findById(userId));
+  }
+
+  async upsertPathProfile(userId, patch) {
+    const doc = await this.PathProfile.findOneAndUpdate(
+      { _id: userId },
+      { $set: { ...patch, userId, updatedAt: Date.now() }, $setOnInsert: { createdAt: Date.now() } },
+      { upsert: true, new: true }
+    );
+    return this._pub(doc);
+  }
+
+  async getPathLesson(key) {
+    // `key` is returned alongside `id`, as the file store does, so callers can use doc.key on either store.
+    const doc = this._pub(await this.PathLesson.findById(key));
+    return doc ? { ...doc, key: doc.id } : null;
+  }
+
+  async listPathLessons() {
+    const rows = await this.PathLesson.find({});
+    return rows.map((r) => { const o = this._pub(r); return { ...o, key: o.id }; });
+  }
+
+  async putPathLesson(key, doc) {
+    const { id, key: _k, ...rest } = doc;
+    const saved = await this.PathLesson.findOneAndUpdate(
+      { _id: key }, { $set: { ...rest, updatedAt: Date.now() } }, { upsert: true, new: true }
+    );
+    return { ...this._pub(saved), key };
+  }
+
+  // ---- small named collections (see AppDocSchema) ----
+  _appDoc(row) {
+    if (!row) return null;
+    const { _id, collectionName, docId, ...rest } = row.toObject ? row.toObject() : row;
+    return { ...rest, id: docId };
+  }
+
+  async getDoc(collection, id) {
+    return this._appDoc(await this.AppDoc.findById(`${collection}:${id}`));
+  }
+
+  async listDocs(collection) {
+    const rows = await this.AppDoc.find({ collectionName: collection });
+    return rows.map((r) => this._appDoc(r));
+  }
+
+  async putDoc(collection, id, doc) {
+    const { id: _ignored, ...rest } = doc;
+    const saved = await this.AppDoc.findOneAndUpdate(
+      { _id: `${collection}:${id}` },
+      { $set: { ...rest, collectionName: collection, docId: id, updatedAt: Date.now() } },
+      { upsert: true, new: true }
+    );
+    return this._appDoc(saved);
+  }
+
+  async deleteDoc(collection, id) {
+    const out = await this.AppDoc.deleteOne({ _id: `${collection}:${id}` });
+    return out.deletedCount > 0;
   }
 }
